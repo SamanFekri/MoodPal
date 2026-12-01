@@ -313,8 +313,12 @@ async function drain(now = new Date(), { limit } = {}) {
 
 // ---------- admin view ----------
 
-async function view({ limit = 8 } = {}) {
-  const list = await Broadcast.find().sort({ createdAt: -1 }).limit(limit).lean();
+// every broadcast, newest first, a page at a time
+async function view({ page = 1, limit = 10 } = {}) {
+  const totalBroadcasts = await Broadcast.countDocuments();
+  const pages = Math.max(1, Math.ceil(totalBroadcasts / limit));
+  page = Math.min(pages, Math.max(1, parseInt(page, 10) || 1));
+  const list = await Broadcast.find().sort({ createdAt: -1, _id: -1 }).skip((page - 1) * limit).limit(limit).lean();
   const counts = await BroadcastDelivery.aggregate([
     { $match: { broadcast: { $in: list.map(b => b._id) } } },
     { $group: { _id: { b: '$broadcast', s: '$status' }, n: { $sum: 1 } } },
@@ -332,6 +336,7 @@ async function view({ limit = 8 } = {}) {
     rate_per_second: await rate(),
     channel_configured: Boolean(channelId()),
     paused_until: pausedUntil() && pausedUntil() > new Date() ? pausedUntil() : null,
+    page, pages, broadcasts_total: totalBroadcasts,
     broadcasts: list.map(b => {
       const c = by[String(b._id)] || {};
       return {

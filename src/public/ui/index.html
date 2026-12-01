@@ -966,6 +966,8 @@
     .bc-row .nums { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 0.7059rem; color: var(--hint); font-weight: 600; margin-top: 6px; }
     .bc-tag { font-size: 0.6471rem; font-weight: 700; color: var(--accent-ink); background: rgba(51,144,236,0.10); border-radius: 999px; padding: 2px 8px; }
     .bc-again { display: flex; gap: 6px; margin-top: 10px; }
+    .bc-pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; font-size: 0.7647rem; font-weight: 600; color: var(--hint); font-variant-numeric: tabular-nums; }
+    .bc-pager .adm-chip:disabled { opacity: .4; }
     .bc-again .adm-chip { box-shadow: none; background: rgba(138,143,152,0.12); }
     .bc-again .adm-chip.active { background: rgba(51,144,236,0.13); color: var(--accent-ink); }
     .bc-resend { margin-top: 10px; padding: 12px; border-radius: 14px; background: rgba(138,143,152,0.08); }
@@ -1746,7 +1748,7 @@
               </section>
 
               <section class="section" :style="{ '--i': 1 }">
-                <h3>Recent <span class="sub">{{ bc.paused_until ? 'paused by Telegram for a moment' : 'live' }}</span></h3>
+                <h3>Sent <span class="sub">{{ bc.broadcasts_total ? bc.broadcasts_total + ' in all · ' : '' }}{{ bc.paused_until ? 'paused by Telegram for a moment' : 'live' }}</span></h3>
                 <div v-if="!bc.broadcasts.length" class="muted-box">Nothing sent yet.</div>
                 <div v-for="b in bc.broadcasts" :key="b.id" class="bc-row">
                   <div class="top">
@@ -1792,6 +1794,11 @@
                       <button class="btn" :disabled="!!bcBusy" @click="resendBroadcast(b)"><ui-icon name="send" :size="16"></ui-icon>{{ bcBusy === 'resend' ? 'Sending…' : 'Send again' }}</button>
                     </div>
                   </div>
+                </div>
+                <div v-if="bc.pages > 1" class="bc-pager">
+                  <button class="adm-chip" :disabled="bc.page <= 1" @click="bcGoPage(bc.page - 1)"><ui-icon name="chevron-left" :size="14"></ui-icon>Newer</button>
+                  <span>Page {{ bc.page }} of {{ bc.pages }}</span>
+                  <button class="adm-chip" :disabled="bc.page >= bc.pages" @click="bcGoPage(bc.page + 1)">Older<ui-icon name="chevron-right" :size="14"></ui-icon></button>
                 </div>
               </section>
 
@@ -4030,6 +4037,7 @@
           followers: null,
           exportBusy: false,
           bc: null,
+          bcPage: 1,
           bcError: '',
           bcBusy: '',
           bcResend: null,   // { id, audience, order } while picking how to send an earlier broadcast again
@@ -5469,8 +5477,16 @@ Script.complete();
         // ----- broadcast (admin) -----
         showBroadcast() { this.admin.view = 'broadcast'; this.haptic('light'); this.fetchBroadcast(); },
         async fetchBroadcast({ quiet = false } = {}) {
-          try { this.bc = await this.api('/api/admin/broadcasts', { retries: quiet ? 0 : 2 }); this.bcError = ''; }
+          try { this.bc = await this.api(`/api/admin/broadcasts?page=${this.bcPage}`, { retries: quiet ? 0 : 2, fresh: true }); this.bcPage = this.bc.page || 1; this.bcError = ''; }
           catch (error) { if (!quiet) this.bcError = error.status === 403 ? 'This account is not an admin.' : "Couldn't reach the server."; }
+        },
+        // older / newer broadcasts, 10 a page
+        async bcGoPage(page) {
+          if (page < 1 || (this.bc && page > this.bc.pages)) return;
+          this.haptic('light');
+          this.bcPage = page;
+          this.bcResend = null;
+          await this.fetchBroadcast();
         },
         bcLangName(code) { return { en: 'English', fa: 'Farsi', ru: 'Russian' }[code] || code; },
         bcHasVariant(code) { const v = this.bcDraft.variants[code]; return Boolean(v && (v.text.trim() || v.media || (v.showButton && v.buttonText.trim()))); },
@@ -5509,6 +5525,7 @@ Script.complete();
           try {
             const res = await this.api(`/api/admin/broadcasts/${b.id}/resend`, { method: 'POST', body: { audience: r.audience, order: r.order } });
             this.bc = res;
+            this.bcPage = 1;   // the new one is at the top of the first page
             this.bcResend = null;
             this.showToast(res.total ? `Sending again to ${res.total} ${res.total === 1 ? 'person' : 'people'}` : 'Everyone already got it');
           } catch (error) { this.broadcastError(error); }
@@ -5575,6 +5592,7 @@ Script.complete();
           this.bcBusy = 'send';
           try {
             this.bc = await this.api('/api/admin/broadcasts', { method: 'POST', body: this.broadcastPayload() });
+            this.bcPage = 1;
             const latest = this.bc.broadcasts?.[0];
             const channelNote = !d.toChannel ? '' : latest?.channel_status === 'sent' ? 'posted in the channel' : latest?.channel_status === 'not_configured' ? 'no channel set up' : "the channel post failed";
             this.showToast([d.toUsers ? `Sending to ${where.split(' and ')[0]}` : '', channelNote].filter(Boolean).join(', '));
@@ -5586,13 +5604,13 @@ Script.complete();
         async cancelBroadcast(b) {
           if (this.bcBusy || !window.confirm('Stop sending? People who already got it keep it.')) return;
           this.bcBusy = 'cancel';
-          try { this.bc = await this.api(`/api/admin/broadcasts/${b.id}/cancel`, { method: 'POST' }); this.showToast('Stopped'); }
+          try { this.bc = await this.api(`/api/admin/broadcasts/${b.id}/cancel?page=${this.bcPage}`, { method: 'POST' }); this.showToast('Stopped'); }
           catch { this.showToast("Couldn't stop it"); }
           finally { this.bcBusy = ''; }
         },
         async setBroadcastRate(n) {
           this.bcBusy = 'rate';
-          try { this.bc = await this.api('/api/admin/broadcasts/settings', { method: 'POST', body: { rate_per_second: n } }); this.showToast(`Broadcasts go out at ${n} a second`); }
+          try { this.bc = await this.api(`/api/admin/broadcasts/settings?page=${this.bcPage}`, { method: 'POST', body: { rate_per_second: n } }); this.showToast(`Broadcasts go out at ${n} a second`); }
           catch { this.showToast("Couldn't save the speed"); }
           finally { this.bcBusy = ''; }
         },

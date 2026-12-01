@@ -8,8 +8,8 @@ const fail = (res, error) => {
   return res.status(502).json({ error: 'telegram_failed', message: error.description || error.message });
 };
 
-// GET /api/admin/broadcasts — audience size, speed, recent broadcasts with progress
-const list = async (req, res) => res.json(await broadcast.view());
+// GET /api/admin/broadcasts?page=N — audience size, speed, and every broadcast with progress, 10 a page (newest first)
+const list = async (req, res) => res.json(await broadcast.view({ page: req.query.page }));
 
 // POST /api/admin/broadcasts/media?name=<file name> (body: the raw file, Content-Type set)
 // Uploads to the admin's own chat once and returns the Telegram file_id to broadcast with.
@@ -54,7 +54,7 @@ const cancel = async (req, res) => {
   if (!/^[a-f0-9]{24}$/i.test(req.params.id)) return res.status(404).json({ error: 'not_found' });
   const b = await broadcast.cancel(req.params.id);
   if (!b) return res.status(404).json({ error: 'not_sending' });
-  res.json(await broadcast.view());
+  res.json(await broadcast.view({ page: req.query.page }));
 };
 
 // POST /api/admin/broadcasts/settings { rate_per_second }
@@ -63,7 +63,7 @@ const settings = async (req, res) => {
   if (!Number.isFinite(n) || n < 1 || n > 25) return res.status(400).json({ error: 'invalid_rate_per_second' });
   await AppConfig.get();
   await AppConfig.updateOne({ key: 'main' }, { broadcast_rate_per_second: n });
-  res.json(await broadcast.view());
+  res.json(await broadcast.view({ page: req.query.page }));
 };
 
 module.exports = { list, upload, test, create, resend, cancel, settings };

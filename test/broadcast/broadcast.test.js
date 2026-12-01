@@ -85,6 +85,22 @@ describe('admin broadcasts', () => {
     assert.equal(await Broadcast.countDocuments(), 0, 'a test is not a broadcast');
   });
 
+  test('every broadcast ever sent, newest first, 10 a page', async () => {
+    const t0 = Date.parse('2026-01-01');
+    await Broadcast.insertMany(Array.from({ length: 23 }, (_, i) => ({ created_by: admin._id, text: `msg ${i + 1}`, status: 'done', createdAt: new Date(t0 + i * 3600e3) })));
+    let r = await api('/api/admin/broadcasts', { as: admin });
+    assert.equal(r.status, 200);
+    assert.deepEqual([r.body.page, r.body.pages, r.body.broadcasts_total], [1, 3, 23]);
+    assert.equal(r.body.broadcasts.length, 10);
+    assert.equal(r.body.broadcasts[0].text, 'msg 23', 'newest first');
+    r = await api('/api/admin/broadcasts?page=3', { as: admin });
+    assert.equal(r.body.page, 3);
+    assert.deepEqual(r.body.broadcasts.map(b => b.text), ['msg 3', 'msg 2', 'msg 1'], 'the oldest on the last page');
+    // a page past the end (one was deleted since) shows the last page; junk shows the first
+    assert.equal((await api('/api/admin/broadcasts?page=9', { as: admin })).body.page, 3);
+    assert.equal((await api('/api/admin/broadcasts?page=abc', { as: admin })).body.page, 1);
+  });
+
   test('bad input is refused before anything is sent', async () => {
     const bad = async (body) => (await api('/api/admin/broadcasts', { as: admin, method: 'POST', body })).body.error;
     assert.equal(await bad({ text: '   ' }), 'empty_message');
