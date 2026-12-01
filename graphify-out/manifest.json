@@ -260,8 +260,8 @@
     "semantic_hash": "b14b4dbc61c6bfaacc7ac2af72e439a7"
   },
   "src/server.js": {
-    "mtime": 1795283064.5470657,
-    "ast_hash": "3b5035745753a5bf6983b85f0d233d9f",
+    "mtime": 1796152501.4621775,
+    "ast_hash": "53e750dc85e61658023fb851b3a1c71a",
     "semantic_hash": ""
   },
   "src/utils/cache.js": {
@@ -340,8 +340,8 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796150056.307024,
-    "ast_hash": "6be14417d8d183c09a35824f1aa0f387",
+    "mtime": 1796152555.3851264,
+    "ast_hash": "79e9473f9ff48a4041d59ff01c4767b8",
     "semantic_hash": ""
   },
   "docker-compose.yml": {
@@ -350,8 +350,8 @@
     "semantic_hash": ""
   },
   "src/public/ui/index.html": {
-    "mtime": 1796150018.7124023,
-    "ast_hash": "e761006816d43d407a09de2784edaa44",
+    "mtime": 1796152529.633659,
+    "ast_hash": "658167856ac8b81e2967c84ab5f8da47",
     "semantic_hash": ""
   },
   "src/public/logo.jpeg": {
@@ -980,8 +980,8 @@
     "semantic_hash": ""
   },
   "src/controllers/yearly.js": {
-    "mtime": 1793629935.6941643,
-    "ast_hash": "19c128c43c4756685d76d26fd51a24e3",
+    "mtime": 1796152501.4619095,
+    "ast_hash": "b0743ab74eb2e0351e1f4321303b0349",
     "semantic_hash": ""
   },
   "src/models/yearly_video.js": {
@@ -995,8 +995,8 @@
     "semantic_hash": ""
   },
   "src/yearly/service.js": {
-    "mtime": 1795251582.4237623,
-    "ast_hash": "eac2a476dc351a0e2baf8e0bd57d65ec",
+    "mtime": 1796152501.4616525,
+    "ast_hash": "2885f0d1057566566abaf8414b7ccd42",
     "semantic_hash": ""
   },
   "src/yearly/stats.js": {
@@ -1005,8 +1005,8 @@
     "semantic_hash": ""
   },
   "test/yearly/yearly.test.js": {
-    "mtime": 1793631413.2937145,
-    "ast_hash": "2a7d8766d6f801008acefdfe63f6f119",
+    "mtime": 1796152547.1794202,
+    "ast_hash": "6119a79d89ea682a9199234f73299533",
     "semantic_hash": ""
   },
   "src/commands/language.js": {
@@ -1117,6 +1117,11 @@
   "test/weekly/weekly.test.js": {
     "mtime": 1795283352.0374444,
     "ast_hash": "9f33a2aa4103973e23908b74ba208e23",
+    "semantic_hash": ""
+  },
+  "src/models/yearly_request.js": {
+    "mtime": 1796152500.618134,
+    "ast_hash": "048211e1d0df803429d224e6409d51b0",
     "semantic_hash": ""
   }
 }
