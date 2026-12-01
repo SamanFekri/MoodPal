@@ -15,6 +15,7 @@ const path = require('path');
 const AppConfig = require('../models/app_config');
 const User = require('../models/user');
 const YearlyVideo = require('../models/yearly_video');
+const YearlyRequest = require('../models/yearly_request');
 const { msgs } = require('../constants');
 const { getTelegram } = require('../utils/telegram');
 const { yearStats, MIN_MOODS } = require('./stats');
@@ -90,7 +91,7 @@ async function make(req) {
   if (isFresh(cached, stats.total)) {
     await tg.sendVideo(chatId, cached.file_id, { caption: req.caption, parse_mode: 'HTML', supports_streaming: true });
     progressEdit(req, msgs.yearlyReadyMsg());
-    return { status: 'cached', moods: cached.moods };
+    return { status: 'cached', moods: cached.moods, file_id: cached.file_id };
   }
   fs.mkdirSync(TMP, { recursive: true });
   const out = path.join(TMP, `${subjectId}-${year}-${Date.now()}.mp4`);
@@ -118,7 +119,7 @@ async function make(req) {
     const fileId = sent?.video?.file_id || sent?.document?.file_id;
     if (fileId) await YearlyVideo.updateOne({ user: subjectId, year }, { file_id: fileId, moods: stats.total, made_at: new Date() }, { upsert: true });
     progressEdit(req, msgs.yearlyReadyMsg());
-    return { status: 'sent', moods: stats.total };
+    return { status: 'sent', moods: stats.total, file_id: fileId || null };
   } catch (error) {
     if (req.restart) {
       req.restart = false;
@@ -158,7 +159,7 @@ async function deliver({ subjectId, chatId, year = state.year, preview = false }
   const cached = await YearlyVideo.findOne({ user: subjectId, year }).lean();
   if (isFresh(cached, stats.total)) {
     await tg.sendVideo(chatId, cached.file_id, { caption, parse_mode: 'HTML', supports_streaming: true });
-    return { status: 'cached', moods: cached.moods };
+    return { status: 'cached', moods: cached.moods, file_id: cached.file_id };
   }
 
   // checked again after the awaits above, so two quick taps still make only one request
@@ -178,16 +179,59 @@ function statusOf(chatId) {
   return place === 0 ? { place: 0, percent: current.percent } : { place, percent: 0 };
 }
 
+// logged so the admin sees who asked; logging never stops the video
+const logRequest = (fields) => YearlyRequest.create(fields).catch((e) => { console.error('Year in Moods log failed:', e.message); return null; });
+
 // from the bot or the mini app: the person's own video, if it's open to them
 async function requestOwn(user, { year } = {}) {
+  const y = year || state.year;
   if (!available(user)) {
     await getTelegram().sendMessage(user.id, msgs.yearlyNotYetMsg()).catch(() => {});
+    await logRequest({ user: user._id, year: y, status: 'not_open', done_at: new Date() });
     return { status: 'not_open' };
   }
-  return deliver({ subjectId: user._id, chatId: user.id, year: year || state.year });
+  const log = placeOf(user.id) >= 0 ? null : await logRequest({ user: user._id, year: y });
+  const result = await deliver({ subjectId: user._id, chatId: user.id, year: y });
+  if (log) {
+    // asking again while theirs waits: the first request already covers it
+    if (result.status === 'already_queued') await YearlyRequest.deleteOne({ _id: log._id }).catch(() => {});
+    else await YearlyRequest.updateOne({ _id: log._id }, { status: result.status, moods: result.moods ?? null, file_id: result.file_id || null, done_at: new Date() }).catch(() => {});
+  }
+  return result;
 }
 
 // ---------- admin ----------
+
+// who asked for their video in `year`, newest first, a page at a time
+async function requestsView({ page = 1, limit = 20, year = state.year } = {}) {
+  const total = await YearlyRequest.countDocuments({ year });
+  const pages = Math.max(1, Math.ceil(total / limit));
+  page = Math.min(pages, Math.max(1, parseInt(page, 10) || 1));
+  const list = await YearlyRequest.find({ year }).sort({ asked_at: -1, _id: -1 }).skip((page - 1) * limit).limit(limit)
+    .populate('user', 'id first_name last_name username').lean();
+  // a request without its own copy can still use the video kept for that person
+  const kept = new Set((await YearlyVideo.find({ year, user: { $in: list.map(r => r.user?._id).filter(Boolean) } }).select('user').lean()).map(v => String(v.user)));
+  const askers = await YearlyRequest.distinct('user', { year });
+  return {
+    year, page, pages, total, people: askers.length,
+    requests: list.map(r => ({
+      id: r._id, status: r.status, moods: r.moods, asked_at: r.asked_at, done_at: r.done_at,
+      user: r.user ? { id: r.user.id, name: [r.user.first_name, r.user.last_name].filter(Boolean).join(' ') || `id ${r.user.id}`, username: r.user.username || null } : null,
+      has_video: Boolean(r.file_id || (r.user && kept.has(String(r.user._id)))),
+    })),
+  };
+}
+
+// the admin gets the exact video that person got (or the one kept for them) in their own chat
+async function sendRequestVideo(adminChatId, id) {
+  const r = await YearlyRequest.findById(id).populate('user', 'first_name username').lean();
+  if (!r) return { error: 'not_found' };
+  const fileId = r.file_id || (r.user && (await YearlyVideo.findOne({ user: r.user._id, year: r.year }).lean())?.file_id);
+  if (!fileId) return { error: 'no_video' };
+  const name = r.user?.first_name || r.user?.username || 'Their';
+  await getTelegram().sendVideo(adminChatId, fileId, { caption: msgs.yearlyAdminCaption(name, r.year), parse_mode: 'HTML', supports_streaming: true });
+  return { ok: true };
+}
 async function adminView() {
   const year = state.year;
   return {
@@ -255,8 +299,10 @@ async function resetYear(year = state.year) {
 async function start({ log = console.log } = {}) {
   // videos are deleted once sent; this clears any a crash or restart left half-made
   fs.rmSync(TMP, { recursive: true, force: true });
+  // the line lives in memory: anyone still waiting when the server stopped never got theirs
+  await YearlyRequest.updateMany({ status: 'waiting' }, { status: 'interrupted', done_at: new Date() }).catch(() => {});
   await load();
   log(`✨ Year in Moods ${state.enabled ? 'open to everyone' : 'admins only'} (${state.year})`);
 }
 
-module.exports = { state, load, start, available, deliver, requestOwn, adminView, updateSettings, resetYear, restartCurrent, statusOf, _setRenderer, REUSE_MS };
+module.exports = { state, load, start, available, deliver, requestOwn, adminView, requestsView, sendRequestVideo, logRequest, updateSettings, resetYear, restartCurrent, statusOf, _setRenderer, REUSE_MS };

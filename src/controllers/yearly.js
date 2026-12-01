@@ -11,7 +11,10 @@ const getMine = (req, res) => res.json({ available: yearly.available(req.user), 
 
 // POST /api/me/yearly — make mine; it arrives in my chat with the bot
 const requestMine = (req, res) => {
-  if (!yearly.available(req.user)) return res.status(403).json({ error: 'not_open' });
+  if (!yearly.available(req.user)) {
+    background(yearly.logRequest({ user: req.user._id, year: yearly.state.year, status: 'not_open', done_at: new Date() }));
+    return res.status(403).json({ error: 'not_open' });
+  }
   background(yearly.requestOwn(req.user));
   res.json({ ok: true });
 };
@@ -48,4 +51,20 @@ const previewFor = async (req, res) => {
   res.json({ ok: true });
 };
 
-module.exports = { getMine, requestMine, adminView, saveSettings, resetYear, restartCurrent, previewFor };
+// GET /api/admin/yearly/requests?page=N — who asked for their video this year, newest first, 20 a page
+const requests = async (req, res) => res.json(await yearly.requestsView({ page: req.query.page }));
+
+// POST /api/admin/yearly/requests/:id/video — the video that person got, sent to the admin's own chat
+const requestVideo = async (req, res) => {
+  if (!/^[a-f0-9]{24}$/i.test(req.params.id)) return res.status(404).json({ error: 'not_found' });
+  try {
+    const r = await yearly.sendRequestVideo(req.user.id, req.params.id);
+    if (r.error) return res.status(404).json(r);
+    res.json(r);
+  } catch (error) {
+    console.error('Year in Moods admin copy failed:', error.description || error.message);
+    res.status(502).json({ error: 'send_failed' });
+  }
+};
+
+module.exports = { getMine, requestMine, adminView, saveSettings, resetYear, restartCurrent, previewFor, requests, requestVideo };

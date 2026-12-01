@@ -120,6 +120,8 @@ app.get('/api/admin/yearly', requireWebAppUser, requireAdmin, controllers.yearly
 app.post('/api/admin/yearly/settings', requireWebAppUser, requireAdmin, controllers.yearly.saveSettings);
 app.post('/api/admin/yearly/reset', requireWebAppUser, requireAdmin, controllers.yearly.resetYear);
 app.post('/api/admin/yearly/restart', requireWebAppUser, requireAdmin, controllers.yearly.restartCurrent);
+app.get('/api/admin/yearly/requests', requireWebAppUser, requireAdmin, controllers.yearly.requests);
+app.post('/api/admin/yearly/requests/:id/video', requireWebAppUser, requireAdmin, controllers.yearly.requestVideo);
 app.post('/api/admin/users/:telegramId/yearly', requireWebAppUser, requireAdmin, controllers.yearly.previewFor);
 // emotional support network (src/support/service.js)
 app.get('/api/me/support', requireWebAppUser, controllers.support.getSupport);

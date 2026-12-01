@@ -11,6 +11,7 @@ const User = require('../../src/models/user');
 const Mood = require('../../src/models/mood');
 const AppConfig = require('../../src/models/app_config');
 const YearlyVideo = require('../../src/models/yearly_video');
+const YearlyRequest = require('../../src/models/yearly_request');
 const Broadcast = require('../../src/models/broadcast');
 const { MOOD_MAP } = require('../../src/constants/mood.constant');
 const { common } = require('../../src/constants');
@@ -325,6 +326,39 @@ describe('Year in Moods', () => {
       const on = (await api('/api/admin/yearly/settings', { as: root, method: 'POST', body: { enabled: true } })).body;
       assert.equal(on.enabled, true);
       assert.equal((await api('/api/me/yearly', { as: saman })).body.available, true);
+    });
+
+    test('the admin sees who asked and what happened, and can get the video they got', async () => {
+      const y = yearly.state.year;
+      const ana = await User.create({ id: 9102, first_name: 'Ana', username: 'ana_m' });
+      // Saman asks before it opens, then after, with enough moods; Ana has too few
+      await yearly.requestOwn(saman);
+      await AppConfig.updateOne({ key: 'main' }, { yearly_enabled: true, yearly_announced_year: y }, { upsert: true });
+      await yearly.load();
+      await moods(saman, [['happy', at(y, 0, 2)], ['happy', at(y, 0, 3)], ['sad', at(y, 1, 4)], ['tired', at(y, 2, 5)], ['happy', at(y, 3, 6)]]);
+      await yearly.requestOwn(saman);
+      await moods(ana, [['happy', at(y, 0, 2)]]);
+      await yearly.requestOwn(ana);
+
+      assert.equal((await api('/api/admin/yearly/requests', { as: saman })).status, 403);
+      const v = (await api('/api/admin/yearly/requests', { as: root })).body;
+      assert.deepEqual([v.total, v.people, v.page, v.pages], [3, 2, 1, 1]);
+      assert.deepEqual(v.requests.map(r => [r.user.name, r.status, r.has_video]), [['Ana', 'not_enough', false], ['Saman', 'sent', true], ['Saman', 'not_open', true]]);
+      assert.equal(v.requests[0].user.username, 'ana_m');
+      assert.equal(v.requests[1].moods, 5);
+
+      // the admin gets the exact file Saman got, in the admin's own chat
+      const fileId = (await YearlyRequest.findById(v.requests[1].id).lean()).file_id;
+      assert.ok(fileId, 'the sent request keeps the file it sent');
+      sent = [];
+      const r = await api(`/api/admin/yearly/requests/${v.requests[1].id}/video`, { as: root, method: 'POST' });
+      assert.equal(r.status, 200);
+      const copy = sent.find(m => m.kind === 'video');
+      assert.equal(copy.chatId, root.id);
+      assert.equal(copy.video, fileId);
+      assert.match(copy.caption, /Saman's \d+ in moods \(admin preview/);
+      assert.equal(videos(saman).length, 0, 'Saman is not sent anything again');
+      assert.equal((await api(`/api/admin/yearly/requests/${v.requests[0].id}/video`, { as: root, method: 'POST' })).status, 404, 'Ana has no video');
     });
   });
 });
