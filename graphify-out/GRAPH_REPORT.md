@@ -1,7 +1,7 @@
-# Graph Report - MoodPal  (2026-11-24)
+# Graph Report - MoodPal  (2026-12-01)
 
 ## Corpus Check
-- 173 files · ~788,970 words
+- 173 files · ~789,316 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e7f3c195`
+- Built from commit: `09ba4f44`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -572,7 +572,7 @@ Nodes (10): mongoose, personalityProfileSchema, { buildPersonalityContext, forma
   src/public/ui/index.html · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **817 isolated node(s):** `mongoose`, `User`, `Mood`, `Share`, `personalityService` (+812 more)
+- **817 isolated node(s):** `AppConfig`, `User`, `Broadcast`, `BroadcastDelivery`, `{ getTelegram }` (+812 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **24 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -583,9 +583,9 @@ _Questions this graph is uniquely positioned to answer:_
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
 - **What is the exact relationship between `Docker Deployment` and `destroyStickers`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **Why does `CharacteristicsService` connect `CharacteristicsService` to `characteristics/service.js`?**
+- **Why does `ChatService` connect `ChatService` to `chat/service.js`?**
   _High betweenness centrality (0.013) - this node is a cross-community bridge._
-- **What connects `mongoose`, `User`, `Mood` to the rest of the system?**
+- **What connects `AppConfig`, `User`, `Broadcast` to the rest of the system?**
   _817 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `commands/talk.js` be split into smaller, more focused modules?**
   _Cohesion score 0.06037414965986394 - nodes in this community are weakly interconnected._

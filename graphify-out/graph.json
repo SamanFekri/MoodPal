@@ -72,15 +72,785 @@
   },
   "nodes": [
     {
+      "label": "broadcast/service.js",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "src_broadcast_service",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "broadcast/service.js"
+    },
+    {
+      "label": "AppConfig",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L7",
+      "_origin": "ast",
+      "id": "src_broadcast_service_appconfig",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "appconfig"
+    },
+    {
+      "label": "User",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L8",
+      "_origin": "ast",
+      "id": "src_broadcast_service_user",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "user"
+    },
+    {
+      "label": "Broadcast",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L9",
+      "_origin": "ast",
+      "id": "src_broadcast_service_broadcast",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "broadcast"
+    },
+    {
+      "label": "BroadcastDelivery",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L10",
+      "_origin": "ast",
+      "id": "src_broadcast_service_broadcastdelivery",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "broadcastdelivery"
+    },
+    {
+      "label": "{ getTelegram }",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L11",
+      "_origin": "ast",
+      "id": "src_broadcast_service_gettelegram",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "{ gettelegram }"
+    },
+    {
+      "label": "reminders",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L12",
+      "_origin": "ast",
+      "id": "src_broadcast_service_reminders",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "reminders"
+    },
+    {
+      "label": "i18n",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L13",
+      "_origin": "ast",
+      "id": "src_broadcast_service_i18n",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "i18n"
+    },
+    {
+      "label": "VARIANT_LANGS",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L16",
+      "_origin": "ast",
+      "id": "src_broadcast_service_variant_langs",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "variant_langs"
+    },
+    {
+      "label": "KINDS",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L22",
+      "_origin": "ast",
+      "id": "src_broadcast_service_kinds",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "kinds"
+    },
+    {
+      "label": "ORDERS",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L24",
+      "_origin": "ast",
+      "id": "src_broadcast_service_orders",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "orders"
+    },
+    {
+      "label": "state",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L31",
+      "_origin": "ast",
+      "id": "src_broadcast_service_state",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "state"
+    },
+    {
+      "label": "BroadcastInputError",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L35",
+      "_origin": "ast",
+      "id": "src_broadcast_service_broadcastinputerror",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "broadcastinputerror"
+    },
+    {
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L36",
+      "_origin": "ast",
+      "id": "src_broadcast_service_broadcastinputerror_constructor",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": ".constructor()"
+    },
+    {
+      "label": "pausedUntil()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L42",
+      "_origin": "ast",
+      "id": "src_broadcast_service_pauseduntil",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "pauseduntil()"
+    },
+    {
+      "label": "pause()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L43",
+      "_origin": "ast",
+      "id": "src_broadcast_service_pause",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "pause()"
+    },
+    {
+      "label": "parseButton()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L45",
+      "_origin": "ast",
+      "id": "src_broadcast_service_parsebutton",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "parsebutton()"
+    },
+    {
+      "label": "checkLength()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L52",
+      "_origin": "ast",
+      "id": "src_broadcast_service_checklength",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "checklength()"
+    },
+    {
+      "label": "normalize()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L57",
+      "_origin": "ast",
+      "id": "src_broadcast_service_normalize",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "normalize()"
+    },
+    {
+      "label": "normalizeVariant()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L68",
+      "_origin": "ast",
+      "id": "src_broadcast_service_normalizevariant",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "normalizevariant()"
+    },
+    {
+      "label": "messageFor()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L84",
+      "_origin": "ast",
+      "id": "src_broadcast_service_messagefor",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "messagefor()"
+    },
+    {
+      "label": "normalizeAll()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L93",
+      "_origin": "ast",
+      "id": "src_broadcast_service_normalizeall",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "normalizeall()"
+    },
+    {
+      "label": "sendTo()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L106",
+      "_origin": "ast",
+      "id": "src_broadcast_service_sendto",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "sendto()"
+    },
+    {
+      "label": "kindFor()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L122",
+      "_origin": "ast",
+      "id": "src_broadcast_service_kindfor",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "kindfor()"
+    },
+    {
+      "label": "fileIdOf()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L131",
+      "_origin": "ast",
+      "id": "src_broadcast_service_fileidof",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "fileidof()"
+    },
+    {
+      "label": "uploadMedia()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L138",
+      "_origin": "ast",
+      "id": "src_broadcast_service_uploadmedia",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "uploadmedia()"
+    },
+    {
+      "label": "channelId()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L154",
+      "_origin": "ast",
+      "id": "src_broadcast_service_channelid",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "channelid()"
+    },
+    {
+      "label": "postToChannel()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L157",
+      "_origin": "ast",
+      "id": "src_broadcast_service_posttochannel",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "posttochannel()"
+    },
+    {
+      "label": "audienceFilter()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L172",
+      "_origin": "ast",
+      "id": "src_broadcast_service_audiencefilter",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "audiencefilter()"
+    },
+    {
+      "label": "audienceCount()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L173",
+      "_origin": "ast",
+      "id": "src_broadcast_service_audiencecount",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "audiencecount()"
+    },
+    {
+      "label": "flag()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L179",
+      "_origin": "ast",
+      "id": "src_broadcast_service_flag",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "flag()"
+    },
+    {
+      "label": "create()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L181",
+      "_origin": "ast",
+      "id": "src_broadcast_service_create",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "create()"
+    },
+    {
+      "label": "resend()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L213",
+      "_origin": "ast",
+      "id": "src_broadcast_service_resend",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "resend()"
+    },
+    {
+      "label": "sendTest()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L226",
+      "_origin": "ast",
+      "id": "src_broadcast_service_sendtest",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "sendtest()"
+    },
+    {
+      "label": "cancel()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L233",
+      "_origin": "ast",
+      "id": "src_broadcast_service_cancel",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "cancel()"
+    },
+    {
+      "label": "rate()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L242",
+      "_origin": "ast",
+      "id": "src_broadcast_service_rate",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "rate()"
+    },
+    {
+      "label": "finishIfDone()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L247",
+      "_origin": "ast",
+      "id": "src_broadcast_service_finishifdone",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "finishifdone()"
+    },
+    {
+      "label": "errorCode()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L252",
+      "_origin": "ast",
+      "id": "src_broadcast_service_errorcode",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "errorcode()"
+    },
+    {
+      "label": "isBlockedError()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L253",
+      "_origin": "ast",
+      "id": "src_broadcast_service_isblockederror",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "isblockederror()"
+    },
+    {
+      "label": "drain()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L256",
+      "_origin": "ast",
+      "id": "src_broadcast_service_drain",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "drain()"
+    },
+    {
+      "label": "view()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L317",
+      "_origin": "ast",
+      "id": "src_broadcast_service_view",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "view()"
+    },
+    {
+      "label": "start()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L356",
+      "_origin": "ast",
+      "id": "src_broadcast_service_start",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "start()"
+    },
+    {
+      "label": "stop()",
+      "file_type": "code",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L367",
+      "_origin": "ast",
+      "id": "src_broadcast_service_stop",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "stop()"
+    },
+    {
+      "label": "controllers/broadcast.js",
+      "file_type": "code",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "src_controllers_broadcast",
+      "community": 102,
+      "community_name": "controllers/broadcast.js",
+      "norm_label": "controllers/broadcast.js"
+    },
+    {
+      "label": "AppConfig",
+      "file_type": "code",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L2",
+      "_origin": "ast",
+      "id": "src_controllers_broadcast_appconfig",
+      "community": 102,
+      "community_name": "controllers/broadcast.js",
+      "norm_label": "appconfig"
+    },
+    {
+      "label": "broadcast",
+      "file_type": "code",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L3",
+      "_origin": "ast",
+      "id": "src_controllers_broadcast_broadcast",
+      "community": 102,
+      "community_name": "controllers/broadcast.js",
+      "norm_label": "broadcast"
+    },
+    {
+      "label": "fail()",
+      "file_type": "code",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L5",
+      "_origin": "ast",
+      "id": "src_controllers_broadcast_fail",
+      "community": 102,
+      "community_name": "controllers/broadcast.js",
+      "norm_label": "fail()"
+    },
+    {
+      "label": "list()",
+      "file_type": "code",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L12",
+      "_origin": "ast",
+      "id": "src_controllers_broadcast_list",
+      "community": 102,
+      "community_name": "controllers/broadcast.js",
+      "norm_label": "list()"
+    },
+    {
+      "label": "upload()",
+      "file_type": "code",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L16",
+      "_origin": "ast",
+      "id": "src_controllers_broadcast_upload",
+      "community": 102,
+      "community_name": "controllers/broadcast.js",
+      "norm_label": "upload()"
+    },
+    {
+      "label": "test()",
+      "file_type": "code",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L25",
+      "_origin": "ast",
+      "id": "src_controllers_broadcast_test",
+      "community": 102,
+      "community_name": "controllers/broadcast.js",
+      "norm_label": "test()"
+    },
+    {
+      "label": "create()",
+      "file_type": "code",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L33",
+      "_origin": "ast",
+      "id": "src_controllers_broadcast_create",
+      "community": 102,
+      "community_name": "controllers/broadcast.js",
+      "norm_label": "create()"
+    },
+    {
+      "label": "resend()",
+      "file_type": "code",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L42",
+      "_origin": "ast",
+      "id": "src_controllers_broadcast_resend",
+      "community": 102,
+      "community_name": "controllers/broadcast.js",
+      "norm_label": "resend()"
+    },
+    {
+      "label": "cancel()",
+      "file_type": "code",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L53",
+      "_origin": "ast",
+      "id": "src_controllers_broadcast_cancel",
+      "community": 102,
+      "community_name": "controllers/broadcast.js",
+      "norm_label": "cancel()"
+    },
+    {
+      "label": "settings()",
+      "file_type": "code",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L61",
+      "_origin": "ast",
+      "id": "src_controllers_broadcast_settings",
+      "community": 102,
+      "community_name": "controllers/broadcast.js",
+      "norm_label": "settings()"
+    },
+    {
+      "label": "broadcast.test.js",
+      "file_type": "code",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "test_broadcast_broadcast_test",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "broadcast.test.js"
+    },
+    {
+      "label": "{ test, describe, before, after, beforeEach }",
+      "file_type": "code",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "test_broadcast_broadcast_test_test_describe_before_after_beforeeach",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "{ test, describe, before, after, beforeeach }"
+    },
+    {
+      "label": "assert",
+      "file_type": "code",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L2",
+      "_origin": "ast",
+      "id": "test_broadcast_broadcast_test_assert",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "assert"
+    },
+    {
+      "label": "cryptoJs",
+      "file_type": "code",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L3",
+      "_origin": "ast",
+      "id": "test_broadcast_broadcast_test_cryptojs",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "cryptojs"
+    },
+    {
+      "label": "db",
+      "file_type": "code",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L8",
+      "_origin": "ast",
+      "id": "test_broadcast_broadcast_test_db",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "db"
+    },
+    {
+      "label": "{ app }",
+      "file_type": "code",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L9",
+      "_origin": "ast",
+      "id": "test_broadcast_broadcast_test_app",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "{ app }"
+    },
+    {
+      "label": "User",
+      "file_type": "code",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L10",
+      "_origin": "ast",
+      "id": "test_broadcast_broadcast_test_user",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "user"
+    },
+    {
+      "label": "AppConfig",
+      "file_type": "code",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L11",
+      "_origin": "ast",
+      "id": "test_broadcast_broadcast_test_appconfig",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "appconfig"
+    },
+    {
+      "label": "Broadcast",
+      "file_type": "code",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L12",
+      "_origin": "ast",
+      "id": "test_broadcast_broadcast_test_broadcast",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "broadcast"
+    },
+    {
+      "label": "BroadcastDelivery",
+      "file_type": "code",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L13",
+      "_origin": "ast",
+      "id": "test_broadcast_broadcast_test_broadcastdelivery",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "broadcastdelivery"
+    },
+    {
+      "label": "reminders",
+      "file_type": "code",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L15",
+      "_origin": "ast",
+      "id": "test_broadcast_broadcast_test_reminders",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "reminders"
+    },
+    {
+      "label": "{ setTelegram }",
+      "file_type": "code",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L16",
+      "_origin": "ast",
+      "id": "test_broadcast_broadcast_test_settelegram",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "{ settelegram }"
+    },
+    {
+      "label": "fakeTelegram()",
+      "file_type": "code",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L19",
+      "_origin": "ast",
+      "id": "test_broadcast_broadcast_test_faketelegram",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "faketelegram()"
+    },
+    {
+      "label": "tgError()",
+      "file_type": "code",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L32",
+      "_origin": "ast",
+      "id": "test_broadcast_broadcast_test_tgerror",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "tgerror()"
+    },
+    {
+      "label": "signInitData()",
+      "file_type": "code",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L34",
+      "_origin": "ast",
+      "id": "test_broadcast_broadcast_test_signinitdata",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "signinitdata()"
+    },
+    {
+      "label": "people()",
+      "file_type": "code",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L63",
+      "_origin": "ast",
+      "id": "test_broadcast_broadcast_test_people",
+      "community": 44,
+      "community_name": "broadcast/service.js",
+      "norm_label": "people()"
+    },
+    {
       "label": "admin.js",
       "file_type": "code",
       "source_file": "src/controllers/admin.js",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "src_controllers_admin",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "admin.js"
+      "norm_label": "admin.js",
+      "id": "src_controllers_admin"
     },
     {
       "label": "mongoose",
@@ -88,10 +858,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L2",
       "_origin": "ast",
-      "id": "src_controllers_admin_mongoose",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "mongoose"
+      "norm_label": "mongoose",
+      "id": "src_controllers_admin_mongoose"
     },
     {
       "label": "User",
@@ -99,10 +869,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L3",
       "_origin": "ast",
-      "id": "src_controllers_admin_user",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "user"
+      "norm_label": "user",
+      "id": "src_controllers_admin_user"
     },
     {
       "label": "Mood",
@@ -110,10 +880,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L4",
       "_origin": "ast",
-      "id": "src_controllers_admin_mood",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "mood"
+      "norm_label": "mood",
+      "id": "src_controllers_admin_mood"
     },
     {
       "label": "Share",
@@ -121,10 +891,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L5",
       "_origin": "ast",
-      "id": "src_controllers_admin_share",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "share"
+      "norm_label": "share",
+      "id": "src_controllers_admin_share"
     },
     {
       "label": "PersonalityTrait",
@@ -132,10 +902,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L6",
       "_origin": "ast",
-      "id": "src_controllers_admin_personalitytrait",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "personalitytrait"
+      "norm_label": "personalitytrait",
+      "id": "src_controllers_admin_personalitytrait"
     },
     {
       "label": "personalityService",
@@ -143,10 +913,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L7",
       "_origin": "ast",
-      "id": "src_controllers_admin_personalityservice",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "personalityservice"
+      "norm_label": "personalityservice",
+      "id": "src_controllers_admin_personalityservice"
     },
     {
       "label": "translateService",
@@ -154,10 +924,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L8",
       "_origin": "ast",
-      "id": "src_controllers_admin_translateservice",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "translateservice"
+      "norm_label": "translateservice",
+      "id": "src_controllers_admin_translateservice"
     },
     {
       "label": "escapeRegex()",
@@ -165,10 +935,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L10",
       "_origin": "ast",
-      "id": "src_controllers_admin_escaperegex",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "escaperegex()"
+      "norm_label": "escaperegex()",
+      "id": "src_controllers_admin_escaperegex"
     },
     {
       "label": "publicUser()",
@@ -176,10 +946,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L15",
       "_origin": "ast",
-      "id": "src_controllers_admin_publicuser",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "publicuser()"
+      "norm_label": "publicuser()",
+      "id": "src_controllers_admin_publicuser"
     },
     {
       "label": "listUsers()",
@@ -187,10 +957,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L28",
       "_origin": "ast",
-      "id": "src_controllers_admin_listusers",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "listusers()"
+      "norm_label": "listusers()",
+      "id": "src_controllers_admin_listusers"
     },
     {
       "label": "userMoods()",
@@ -198,10 +968,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L199",
       "_origin": "ast",
-      "id": "src_controllers_admin_usermoods",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "usermoods()"
+      "norm_label": "usermoods()",
+      "id": "src_controllers_admin_usermoods"
     },
     {
       "label": "userSupport()",
@@ -209,10 +979,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L223",
       "_origin": "ast",
-      "id": "src_controllers_admin_usersupport",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "usersupport()"
+      "norm_label": "usersupport()",
+      "id": "src_controllers_admin_usersupport"
     },
     {
       "label": "TRANSLATE_ERRORS",
@@ -220,10 +990,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L230",
       "_origin": "ast",
-      "id": "src_controllers_admin_translate_errors",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "translate_errors"
+      "norm_label": "translate_errors",
+      "id": "src_controllers_admin_translate_errors"
     },
     {
       "label": "translateNote()",
@@ -231,10 +1001,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L237",
       "_origin": "ast",
-      "id": "src_controllers_admin_translatenote",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "translatenote()"
+      "norm_label": "translatenote()",
+      "id": "src_controllers_admin_translatenote"
     },
     {
       "label": "setFriend()",
@@ -242,10 +1012,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L252",
       "_origin": "ast",
-      "id": "src_controllers_admin_setfriend",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "setfriend()"
+      "norm_label": "setfriend()",
+      "id": "src_controllers_admin_setfriend"
     },
     {
       "label": "setBlocked()",
@@ -253,10 +1023,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L267",
       "_origin": "ast",
-      "id": "src_controllers_admin_setblocked",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "setblocked()"
+      "norm_label": "setblocked()",
+      "id": "src_controllers_admin_setblocked"
     },
     {
       "label": "openChat()",
@@ -264,10 +1034,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L283",
       "_origin": "ast",
-      "id": "src_controllers_admin_openchat",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "openchat()"
+      "norm_label": "openchat()",
+      "id": "src_controllers_admin_openchat"
     },
     {
       "label": "sendProfileLink()",
@@ -275,10 +1045,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L304",
       "_origin": "ast",
-      "id": "src_controllers_admin_sendprofilelink",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "sendprofilelink()"
+      "norm_label": "sendprofilelink()",
+      "id": "src_controllers_admin_sendprofilelink"
     },
     {
       "label": "userPersonality()",
@@ -286,10 +1056,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L325",
       "_origin": "ast",
-      "id": "src_controllers_admin_userpersonality",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "userpersonality()"
+      "norm_label": "userpersonality()",
+      "id": "src_controllers_admin_userpersonality"
     },
     {
       "label": "followGraph()",
@@ -297,10 +1067,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L335",
       "_origin": "ast",
-      "id": "src_controllers_admin_followgraph",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "followgraph()"
+      "norm_label": "followgraph()",
+      "id": "src_controllers_admin_followgraph"
     },
     {
       "label": "languageCounts()",
@@ -308,10 +1078,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L399",
       "_origin": "ast",
-      "id": "src_controllers_admin_languagecounts",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "languagecounts()"
+      "norm_label": "languagecounts()",
+      "id": "src_controllers_admin_languagecounts"
     },
     {
       "label": "userConnections()",
@@ -319,10 +1089,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L407",
       "_origin": "ast",
-      "id": "src_controllers_admin_userconnections",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "userconnections()"
+      "norm_label": "userconnections()",
+      "id": "src_controllers_admin_userconnections"
     },
     {
       "label": "listTraits()",
@@ -330,10 +1100,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L461",
       "_origin": "ast",
-      "id": "src_controllers_admin_listtraits",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "listtraits()"
+      "norm_label": "listtraits()",
+      "id": "src_controllers_admin_listtraits"
     },
     {
       "label": "characteristicsService",
@@ -341,10 +1111,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L467",
       "_origin": "ast",
-      "id": "src_controllers_admin_characteristicsservice",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "characteristicsservice"
+      "norm_label": "characteristicsservice",
+      "id": "src_controllers_admin_characteristicsservice"
     },
     {
       "label": "CHARACTERISTICS_ERRORS",
@@ -352,10 +1122,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L468",
       "_origin": "ast",
-      "id": "src_controllers_admin_characteristics_errors",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "characteristics_errors"
+      "norm_label": "characteristics_errors",
+      "id": "src_controllers_admin_characteristics_errors"
     },
     {
       "label": "userCharacteristics()",
@@ -363,10 +1133,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L478",
       "_origin": "ast",
-      "id": "src_controllers_admin_usercharacteristics",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "usercharacteristics()"
+      "norm_label": "usercharacteristics()",
+      "id": "src_controllers_admin_usercharacteristics"
     },
     {
       "label": "userCharacteristicsAnalysis()",
@@ -374,10 +1144,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L490",
       "_origin": "ast",
-      "id": "src_controllers_admin_usercharacteristicsanalysis",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "usercharacteristicsanalysis()"
+      "norm_label": "usercharacteristicsanalysis()",
+      "id": "src_controllers_admin_usercharacteristicsanalysis"
     },
     {
       "label": "calculateCharacteristics()",
@@ -385,10 +1155,10 @@
       "source_file": "src/controllers/admin.js",
       "source_location": "L499",
       "_origin": "ast",
-      "id": "src_controllers_admin_calculatecharacteristics",
       "community": 49,
       "community_name": "admin.js",
-      "norm_label": "calculatecharacteristics()"
+      "norm_label": "calculatecharacteristics()",
+      "id": "src_controllers_admin_calculatecharacteristics"
     },
     {
       "label": "api.test.js",
@@ -396,10 +1166,10 @@
       "source_file": "test/webapp/api.test.js",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "test_webapp_api_test",
       "community": 33,
       "community_name": "api.test.js",
-      "norm_label": "api.test.js"
+      "norm_label": "api.test.js",
+      "id": "test_webapp_api_test"
     },
     {
       "label": "{ test, describe, before, after, beforeEach }",
@@ -407,10 +1177,10 @@
       "source_file": "test/webapp/api.test.js",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "test_webapp_api_test_test_describe_before_after_beforeeach",
       "community": 33,
       "community_name": "api.test.js",
-      "norm_label": "{ test, describe, before, after, beforeeach }"
+      "norm_label": "{ test, describe, before, after, beforeeach }",
+      "id": "test_webapp_api_test_test_describe_before_after_beforeeach"
     },
     {
       "label": "assert",
@@ -418,10 +1188,10 @@
       "source_file": "test/webapp/api.test.js",
       "source_location": "L2",
       "_origin": "ast",
-      "id": "test_webapp_api_test_assert",
       "community": 33,
       "community_name": "api.test.js",
-      "norm_label": "assert"
+      "norm_label": "assert",
+      "id": "test_webapp_api_test_assert"
     },
     {
       "label": "cryptoJs",
@@ -429,10 +1199,10 @@
       "source_file": "test/webapp/api.test.js",
       "source_location": "L3",
       "_origin": "ast",
-      "id": "test_webapp_api_test_cryptojs",
       "community": 33,
       "community_name": "api.test.js",
-      "norm_label": "cryptojs"
+      "norm_label": "cryptojs",
+      "id": "test_webapp_api_test_cryptojs"
     },
     {
       "label": "db",
@@ -440,10 +1210,10 @@
       "source_file": "test/webapp/api.test.js",
       "source_location": "L8",
       "_origin": "ast",
-      "id": "test_webapp_api_test_db",
       "community": 33,
       "community_name": "api.test.js",
-      "norm_label": "db"
+      "norm_label": "db",
+      "id": "test_webapp_api_test_db"
     },
     {
       "label": "{ app }",
@@ -451,10 +1221,10 @@
       "source_file": "test/webapp/api.test.js",
       "source_location": "L9",
       "_origin": "ast",
-      "id": "test_webapp_api_test_app",
       "community": 33,
       "community_name": "api.test.js",
-      "norm_label": "{ app }"
+      "norm_label": "{ app }",
+      "id": "test_webapp_api_test_app"
     },
     {
       "label": "User",
@@ -462,10 +1232,10 @@
       "source_file": "test/webapp/api.test.js",
       "source_location": "L10",
       "_origin": "ast",
-      "id": "test_webapp_api_test_user",
       "community": 33,
       "community_name": "api.test.js",
-      "norm_label": "user"
+      "norm_label": "user",
+      "id": "test_webapp_api_test_user"
     },
     {
       "label": "Mood",
@@ -473,10 +1243,10 @@
       "source_file": "test/webapp/api.test.js",
       "source_location": "L11",
       "_origin": "ast",
-      "id": "test_webapp_api_test_mood",
       "community": 33,
       "community_name": "api.test.js",
-      "norm_label": "mood"
+      "norm_label": "mood",
+      "id": "test_webapp_api_test_mood"
     },
     {
       "label": "Share",
@@ -484,10 +1254,10 @@
       "source_file": "test/webapp/api.test.js",
       "source_location": "L12",
       "_origin": "ast",
-      "id": "test_webapp_api_test_share",
       "community": 33,
       "community_name": "api.test.js",
-      "norm_label": "share"
+      "norm_label": "share",
+      "id": "test_webapp_api_test_share"
     },
     {
       "label": "{ ensurePersonalityCatalog }",
@@ -495,10 +1265,10 @@
       "source_file": "test/webapp/api.test.js",
       "source_location": "L13",
       "_origin": "ast",
-      "id": "test_webapp_api_test_ensurepersonalitycatalog",
       "community": 33,
       "community_name": "api.test.js",
-      "norm_label": "{ ensurepersonalitycatalog }"
+      "norm_label": "{ ensurepersonalitycatalog }",
+      "id": "test_webapp_api_test_ensurepersonalitycatalog"
     },
     {
       "label": "personalityService",
@@ -506,10 +1276,10 @@
       "source_file": "test/webapp/api.test.js",
       "source_location": "L14",
       "_origin": "ast",
-      "id": "test_webapp_api_test_personalityservice",
       "community": 33,
       "community_name": "api.test.js",
-      "norm_label": "personalityservice"
+      "norm_label": "personalityservice",
+      "id": "test_webapp_api_test_personalityservice"
     },
     {
       "label": "{ setTelegram }",
@@ -517,10 +1287,10 @@
       "source_file": "test/webapp/api.test.js",
       "source_location": "L15",
       "_origin": "ast",
-      "id": "test_webapp_api_test_settelegram",
       "community": 33,
       "community_name": "api.test.js",
-      "norm_label": "{ settelegram }"
+      "norm_label": "{ settelegram }",
+      "id": "test_webapp_api_test_settelegram"
     },
     {
       "label": "signInitData()",
@@ -528,10 +1298,10 @@
       "source_file": "test/webapp/api.test.js",
       "source_location": "L18",
       "_origin": "ast",
-      "id": "test_webapp_api_test_signinitdata",
       "community": 33,
       "community_name": "api.test.js",
-      "norm_label": "signinitdata()"
+      "norm_label": "signinitdata()",
+      "id": "test_webapp_api_test_signinitdata"
     },
     {
       "label": "api()",
@@ -539,10 +1309,10 @@
       "source_file": "test/webapp/api.test.js",
       "source_location": "L28",
       "_origin": "ast",
-      "id": "test_webapp_api_test_api",
       "community": 33,
       "community_name": "api.test.js",
-      "norm_label": "api()"
+      "norm_label": "api()",
+      "id": "test_webapp_api_test_api"
     },
     {
       "label": "takeBigFive()",
@@ -550,10 +1320,10 @@
       "source_file": "test/webapp/api.test.js",
       "source_location": "L34",
       "_origin": "ast",
-      "id": "test_webapp_api_test_takebigfive",
       "community": 33,
       "community_name": "api.test.js",
-      "norm_label": "takebigfive()"
+      "norm_label": "takebigfive()",
+      "id": "test_webapp_api_test_takebigfive"
     },
     {
       "label": "bot.js",
@@ -6661,479 +7431,6 @@
       "id": "test_support_support_test_api"
     },
     {
-      "label": "broadcast/service.js",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "broadcast/service.js",
-      "id": "src_broadcast_service"
-    },
-    {
-      "label": "AppConfig",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L7",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "appconfig",
-      "id": "src_broadcast_service_appconfig"
-    },
-    {
-      "label": "User",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L8",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "user",
-      "id": "src_broadcast_service_user"
-    },
-    {
-      "label": "Broadcast",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L9",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "broadcast",
-      "id": "src_broadcast_service_broadcast"
-    },
-    {
-      "label": "BroadcastDelivery",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L10",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "broadcastdelivery",
-      "id": "src_broadcast_service_broadcastdelivery"
-    },
-    {
-      "label": "{ getTelegram }",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L11",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "{ gettelegram }",
-      "id": "src_broadcast_service_gettelegram"
-    },
-    {
-      "label": "reminders",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L12",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "reminders",
-      "id": "src_broadcast_service_reminders"
-    },
-    {
-      "label": "i18n",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L13",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "i18n",
-      "id": "src_broadcast_service_i18n"
-    },
-    {
-      "label": "VARIANT_LANGS",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L16",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "variant_langs",
-      "id": "src_broadcast_service_variant_langs"
-    },
-    {
-      "label": "KINDS",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L22",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "kinds",
-      "id": "src_broadcast_service_kinds"
-    },
-    {
-      "label": "ORDERS",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L24",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "orders",
-      "id": "src_broadcast_service_orders"
-    },
-    {
-      "label": "state",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L31",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "state",
-      "id": "src_broadcast_service_state"
-    },
-    {
-      "label": "BroadcastInputError",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L35",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "broadcastinputerror",
-      "id": "src_broadcast_service_broadcastinputerror"
-    },
-    {
-      "label": ".constructor()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L36",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": ".constructor()",
-      "id": "src_broadcast_service_broadcastinputerror_constructor"
-    },
-    {
-      "label": "pausedUntil()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L42",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "pauseduntil()",
-      "id": "src_broadcast_service_pauseduntil"
-    },
-    {
-      "label": "pause()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L43",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "pause()",
-      "id": "src_broadcast_service_pause"
-    },
-    {
-      "label": "parseButton()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L45",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "parsebutton()",
-      "id": "src_broadcast_service_parsebutton"
-    },
-    {
-      "label": "checkLength()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L52",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "checklength()",
-      "id": "src_broadcast_service_checklength"
-    },
-    {
-      "label": "normalize()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L57",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "normalize()",
-      "id": "src_broadcast_service_normalize"
-    },
-    {
-      "label": "normalizeVariant()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L68",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "normalizevariant()",
-      "id": "src_broadcast_service_normalizevariant"
-    },
-    {
-      "label": "messageFor()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L84",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "messagefor()",
-      "id": "src_broadcast_service_messagefor"
-    },
-    {
-      "label": "normalizeAll()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L93",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "normalizeall()",
-      "id": "src_broadcast_service_normalizeall"
-    },
-    {
-      "label": "sendTo()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L106",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "sendto()",
-      "id": "src_broadcast_service_sendto"
-    },
-    {
-      "label": "kindFor()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L122",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "kindfor()",
-      "id": "src_broadcast_service_kindfor"
-    },
-    {
-      "label": "fileIdOf()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L131",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "fileidof()",
-      "id": "src_broadcast_service_fileidof"
-    },
-    {
-      "label": "uploadMedia()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L138",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "uploadmedia()",
-      "id": "src_broadcast_service_uploadmedia"
-    },
-    {
-      "label": "channelId()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L154",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "channelid()",
-      "id": "src_broadcast_service_channelid"
-    },
-    {
-      "label": "postToChannel()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L157",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "posttochannel()",
-      "id": "src_broadcast_service_posttochannel"
-    },
-    {
-      "label": "audienceFilter()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L172",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "audiencefilter()",
-      "id": "src_broadcast_service_audiencefilter"
-    },
-    {
-      "label": "audienceCount()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L173",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "audiencecount()",
-      "id": "src_broadcast_service_audiencecount"
-    },
-    {
-      "label": "flag()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L179",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "flag()",
-      "id": "src_broadcast_service_flag"
-    },
-    {
-      "label": "create()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L181",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "create()",
-      "id": "src_broadcast_service_create"
-    },
-    {
-      "label": "resend()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L213",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "resend()",
-      "id": "src_broadcast_service_resend"
-    },
-    {
-      "label": "sendTest()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L226",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "sendtest()",
-      "id": "src_broadcast_service_sendtest"
-    },
-    {
-      "label": "cancel()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L233",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "cancel()",
-      "id": "src_broadcast_service_cancel"
-    },
-    {
-      "label": "rate()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L242",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "rate()",
-      "id": "src_broadcast_service_rate"
-    },
-    {
-      "label": "finishIfDone()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L247",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "finishifdone()",
-      "id": "src_broadcast_service_finishifdone"
-    },
-    {
-      "label": "errorCode()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L252",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "errorcode()",
-      "id": "src_broadcast_service_errorcode"
-    },
-    {
-      "label": "isBlockedError()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L253",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "isblockederror()",
-      "id": "src_broadcast_service_isblockederror"
-    },
-    {
-      "label": "drain()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L256",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "drain()",
-      "id": "src_broadcast_service_drain"
-    },
-    {
-      "label": "view()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L316",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "view()",
-      "id": "src_broadcast_service_view"
-    },
-    {
-      "label": "start()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L351",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "start()",
-      "id": "src_broadcast_service_start"
-    },
-    {
-      "label": "stop()",
-      "file_type": "code",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L362",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "stop()",
-      "id": "src_broadcast_service_stop"
-    },
-    {
       "label": "start.js",
       "file_type": "code",
       "source_file": "src/commands/start.js",
@@ -7187,127 +7484,6 @@
       "community_name": "constants/index.js",
       "norm_label": "share",
       "id": "src_commands_start_share"
-    },
-    {
-      "label": "controllers/broadcast.js",
-      "file_type": "code",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 102,
-      "community_name": "controllers/broadcast.js",
-      "norm_label": "controllers/broadcast.js",
-      "id": "src_controllers_broadcast"
-    },
-    {
-      "label": "AppConfig",
-      "file_type": "code",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L2",
-      "_origin": "ast",
-      "community": 102,
-      "community_name": "controllers/broadcast.js",
-      "norm_label": "appconfig",
-      "id": "src_controllers_broadcast_appconfig"
-    },
-    {
-      "label": "broadcast",
-      "file_type": "code",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L3",
-      "_origin": "ast",
-      "community": 102,
-      "community_name": "controllers/broadcast.js",
-      "norm_label": "broadcast",
-      "id": "src_controllers_broadcast_broadcast"
-    },
-    {
-      "label": "fail()",
-      "file_type": "code",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L5",
-      "_origin": "ast",
-      "community": 102,
-      "community_name": "controllers/broadcast.js",
-      "norm_label": "fail()",
-      "id": "src_controllers_broadcast_fail"
-    },
-    {
-      "label": "list()",
-      "file_type": "code",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L12",
-      "_origin": "ast",
-      "community": 102,
-      "community_name": "controllers/broadcast.js",
-      "norm_label": "list()",
-      "id": "src_controllers_broadcast_list"
-    },
-    {
-      "label": "upload()",
-      "file_type": "code",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L16",
-      "_origin": "ast",
-      "community": 102,
-      "community_name": "controllers/broadcast.js",
-      "norm_label": "upload()",
-      "id": "src_controllers_broadcast_upload"
-    },
-    {
-      "label": "test()",
-      "file_type": "code",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L25",
-      "_origin": "ast",
-      "community": 102,
-      "community_name": "controllers/broadcast.js",
-      "norm_label": "test()",
-      "id": "src_controllers_broadcast_test"
-    },
-    {
-      "label": "create()",
-      "file_type": "code",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L33",
-      "_origin": "ast",
-      "community": 102,
-      "community_name": "controllers/broadcast.js",
-      "norm_label": "create()",
-      "id": "src_controllers_broadcast_create"
-    },
-    {
-      "label": "resend()",
-      "file_type": "code",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L42",
-      "_origin": "ast",
-      "community": 102,
-      "community_name": "controllers/broadcast.js",
-      "norm_label": "resend()",
-      "id": "src_controllers_broadcast_resend"
-    },
-    {
-      "label": "cancel()",
-      "file_type": "code",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L53",
-      "_origin": "ast",
-      "community": 102,
-      "community_name": "controllers/broadcast.js",
-      "norm_label": "cancel()",
-      "id": "src_controllers_broadcast_cancel"
-    },
-    {
-      "label": "settings()",
-      "file_type": "code",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L61",
-      "_origin": "ast",
-      "community": 102,
-      "community_name": "controllers/broadcast.js",
-      "norm_label": "settings()",
-      "id": "src_controllers_broadcast_settings"
     },
     {
       "label": "models/broadcast.js",
@@ -7374,182 +7550,6 @@
       "community_name": "broadcast/service.js",
       "norm_label": "deliveryschema",
       "id": "src_models_broadcast_delivery_deliveryschema"
-    },
-    {
-      "label": "broadcast.test.js",
-      "file_type": "code",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "broadcast.test.js",
-      "id": "test_broadcast_broadcast_test"
-    },
-    {
-      "label": "{ test, describe, before, after, beforeEach }",
-      "file_type": "code",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "{ test, describe, before, after, beforeeach }",
-      "id": "test_broadcast_broadcast_test_test_describe_before_after_beforeeach"
-    },
-    {
-      "label": "assert",
-      "file_type": "code",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L2",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "assert",
-      "id": "test_broadcast_broadcast_test_assert"
-    },
-    {
-      "label": "cryptoJs",
-      "file_type": "code",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L3",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "cryptojs",
-      "id": "test_broadcast_broadcast_test_cryptojs"
-    },
-    {
-      "label": "db",
-      "file_type": "code",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L8",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "db",
-      "id": "test_broadcast_broadcast_test_db"
-    },
-    {
-      "label": "{ app }",
-      "file_type": "code",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L9",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "{ app }",
-      "id": "test_broadcast_broadcast_test_app"
-    },
-    {
-      "label": "User",
-      "file_type": "code",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L10",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "user",
-      "id": "test_broadcast_broadcast_test_user"
-    },
-    {
-      "label": "AppConfig",
-      "file_type": "code",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L11",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "appconfig",
-      "id": "test_broadcast_broadcast_test_appconfig"
-    },
-    {
-      "label": "Broadcast",
-      "file_type": "code",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L12",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "broadcast",
-      "id": "test_broadcast_broadcast_test_broadcast"
-    },
-    {
-      "label": "BroadcastDelivery",
-      "file_type": "code",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L13",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "broadcastdelivery",
-      "id": "test_broadcast_broadcast_test_broadcastdelivery"
-    },
-    {
-      "label": "reminders",
-      "file_type": "code",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L15",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "reminders",
-      "id": "test_broadcast_broadcast_test_reminders"
-    },
-    {
-      "label": "{ setTelegram }",
-      "file_type": "code",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L16",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "{ settelegram }",
-      "id": "test_broadcast_broadcast_test_settelegram"
-    },
-    {
-      "label": "fakeTelegram()",
-      "file_type": "code",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L19",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "faketelegram()",
-      "id": "test_broadcast_broadcast_test_faketelegram"
-    },
-    {
-      "label": "tgError()",
-      "file_type": "code",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L32",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "tgerror()",
-      "id": "test_broadcast_broadcast_test_tgerror"
-    },
-    {
-      "label": "signInitData()",
-      "file_type": "code",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L34",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "signinitdata()",
-      "id": "test_broadcast_broadcast_test_signinitdata"
-    },
-    {
-      "label": "people()",
-      "file_type": "code",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L63",
-      "_origin": "ast",
-      "community": 44,
-      "community_name": "broadcast/service.js",
-      "norm_label": "people()",
-      "id": "test_broadcast_broadcast_test_people"
     },
     {
       "label": "i18n.test.js",
@@ -21295,13 +21295,1587 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "src/bot.js",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast",
+      "confidence_score": 1.0,
+      "source": "src_bot",
+      "target": "src_broadcast_service"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_appconfig",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L375",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_audiencecount",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L172",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_audiencefilter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_broadcast",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_broadcastdelivery",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_broadcastinputerror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L375",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_cancel",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L154",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_channelid",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_checklength",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L375",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_create",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L375",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_drain",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L252",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_errorcode",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L131",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_fileidof",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L247",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_finishifdone",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L179",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_flag",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_gettelegram",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_i18n",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L253",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_isblockederror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L375",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_kindfor",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_kinds",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L375",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_messagefor",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L375",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_normalize",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L375",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_normalizeall",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L68",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_normalizevariant",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_orders",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_parsebutton",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_pause",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_pauseduntil",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L157",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_posttochannel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L242",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_rate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_reminders",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L375",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_resend",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L375",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_sendtest",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_sendto",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L375",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_start",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_state",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L375",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_stop",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L375",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_uploadmedia",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_user",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_variant_langs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L375",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "src_broadcast_service",
+      "target": "src_broadcast_service_view",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_i18n_index",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_models_app_config",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_models_broadcast",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_models_broadcast_delivery",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_models_user",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_reminders_service",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service",
+      "target": "src_utils_telegram",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_controllers_broadcast",
+      "target": "src_broadcast_service",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "src_broadcast_service",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_normalize",
+      "target": "src_broadcast_service_kinds"
+    },
+    {
+      "relation": "references",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L71",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_normalizevariant",
+      "target": "src_broadcast_service_kinds"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_broadcastinputerror",
+      "target": "src_broadcast_service_broadcastinputerror_constructor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L261",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_drain",
+      "target": "src_broadcast_service_pauseduntil",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L338",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_view",
+      "target": "src_broadcast_service_pauseduntil",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L286",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_drain",
+      "target": "src_broadcast_service_pause",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L62",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_normalize",
+      "target": "src_broadcast_service_parsebutton",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_normalizevariant",
+      "target": "src_broadcast_service_parsebutton",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_normalize",
+      "target": "src_broadcast_service_checklength",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L99",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_normalizeall",
+      "target": "src_broadcast_service_checklength",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L200",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_create",
+      "target": "src_broadcast_service_normalize",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L94",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_normalizeall",
+      "target": "src_broadcast_service_normalize",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L331",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_view",
+      "target": "src_broadcast_service_normalize",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L97",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_normalizeall",
+      "target": "src_broadcast_service_normalizevariant",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L277",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_drain",
+      "target": "src_broadcast_service_messagefor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L99",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_normalizeall",
+      "target": "src_broadcast_service_messagefor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L229",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_sendtest",
+      "target": "src_broadcast_service_messagefor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L182",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_create",
+      "target": "src_broadcast_service_normalizeall",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L227",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_sendtest",
+      "target": "src_broadcast_service_normalizeall",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L279",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_drain",
+      "target": "src_broadcast_service_sendto",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L161",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_posttochannel",
+      "target": "src_broadcast_service_sendto",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L228",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_sendtest",
+      "target": "src_broadcast_service_sendto",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L140",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_uploadmedia",
+      "target": "src_broadcast_service_kindfor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L147",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_uploadmedia",
+      "target": "src_broadcast_service_fileidof",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L158",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_posttochannel",
+      "target": "src_broadcast_service_channelid",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L337",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_view",
+      "target": "src_broadcast_service_channelid",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L188",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_create",
+      "target": "src_broadcast_service_posttochannel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L173",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_audiencecount",
+      "target": "src_broadcast_service_audiencefilter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L190",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_create",
+      "target": "src_broadcast_service_audiencefilter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L329",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_view",
+      "target": "src_broadcast_service_audiencefilter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L333",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_view",
+      "target": "src_broadcast_service_audiencecount",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L184",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_create",
+      "target": "src_broadcast_service_flag",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L222",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_resend",
+      "target": "src_broadcast_service_create",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L262",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_drain",
+      "target": "src_broadcast_service_rate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L364",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_start",
+      "target": "src_broadcast_service_rate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L336",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_view",
+      "target": "src_broadcast_service_rate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L304",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_drain",
+      "target": "src_broadcast_service_finishifdone",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L360",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_start",
+      "target": "src_broadcast_service_finishifdone",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L283",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_drain",
+      "target": "src_broadcast_service_errorcode",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L253",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_isblockederror",
+      "target": "src_broadcast_service_errorcode",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L291",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_drain",
+      "target": "src_broadcast_service_isblockederror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L361",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_start",
+      "target": "src_broadcast_service_drain",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/broadcast/service.js",
+      "source_location": "L357",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_broadcast_service_start",
+      "target": "src_broadcast_service_stop",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_controllers_broadcast",
+      "target": "src_controllers_broadcast_appconfig",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_controllers_broadcast",
+      "target": "src_controllers_broadcast_broadcast",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "src_controllers_broadcast",
+      "target": "src_controllers_broadcast_cancel",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "src_controllers_broadcast",
+      "target": "src_controllers_broadcast_create",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_controllers_broadcast",
+      "target": "src_controllers_broadcast_fail",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "src_controllers_broadcast",
+      "target": "src_controllers_broadcast_list",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "src_controllers_broadcast",
+      "target": "src_controllers_broadcast_resend",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "src_controllers_broadcast",
+      "target": "src_controllers_broadcast_settings",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "src_controllers_broadcast",
+      "target": "src_controllers_broadcast_test",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "indirect_call",
+      "confidence": "INFERRED",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "collection",
+      "source": "src_controllers_broadcast",
+      "target": "src_controllers_broadcast_upload",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_controllers_broadcast",
+      "target": "src_models_app_config",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/controllers/index.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast",
+      "confidence_score": 1.0,
+      "source": "src_controllers_index",
+      "target": "src_controllers_broadcast"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_controllers_broadcast_create",
+      "target": "src_controllers_broadcast_fail",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_controllers_broadcast_resend",
+      "target": "src_controllers_broadcast_fail",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_controllers_broadcast_test",
+      "target": "src_controllers_broadcast_fail",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_controllers_broadcast_upload",
+      "target": "src_controllers_broadcast_fail",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_controllers_broadcast_cancel",
+      "target": "src_controllers_broadcast_test",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/controllers/broadcast.js",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_controllers_broadcast_resend",
+      "target": "src_controllers_broadcast_test",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "src_models_app_config",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "src_models_broadcast",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "src_models_broadcast_delivery",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "src_models_user",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "src_reminders_service",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "src_server",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "src_utils_telegram",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "test_broadcast_broadcast_test_app",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "test_broadcast_broadcast_test_appconfig",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "test_broadcast_broadcast_test_assert",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "test_broadcast_broadcast_test_broadcast",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "test_broadcast_broadcast_test_broadcastdelivery",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "test_broadcast_broadcast_test_cryptojs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "test_broadcast_broadcast_test_db",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "test_broadcast_broadcast_test_faketelegram",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "test_broadcast_broadcast_test_people",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "test_broadcast_broadcast_test_reminders",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "test_broadcast_broadcast_test_settelegram",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "test_broadcast_broadcast_test_signinitdata",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "test_broadcast_broadcast_test_test_describe_before_after_beforeeach",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "test_broadcast_broadcast_test_tgerror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "test_broadcast_broadcast_test_user",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/broadcast/broadcast.test.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "test_broadcast_broadcast_test",
+      "target": "test_helpers_db",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "src/controllers/admin.js",
       "source_location": "L467",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin",
-      "target": "src_characteristics_service",
-      "confidence_score": 1.0
+      "target": "src_characteristics_service"
     },
     {
       "relation": "indirect_call",
@@ -21311,9 +22885,9 @@
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
+      "confidence_score": 0.5,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_calculatecharacteristics",
-      "confidence_score": 0.5
+      "target": "src_controllers_admin_calculatecharacteristics"
     },
     {
       "relation": "contains",
@@ -21322,9 +22896,9 @@
       "source_location": "L468",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_characteristics_errors",
-      "confidence_score": 1.0
+      "target": "src_controllers_admin_characteristics_errors"
     },
     {
       "relation": "contains",
@@ -21333,9 +22907,9 @@
       "source_location": "L467",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_characteristicsservice",
-      "confidence_score": 1.0
+      "target": "src_controllers_admin_characteristicsservice"
     },
     {
       "relation": "contains",
@@ -21344,9 +22918,9 @@
       "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_escaperegex",
-      "confidence_score": 1.0
+      "target": "src_controllers_admin_escaperegex"
     },
     {
       "relation": "indirect_call",
@@ -21356,9 +22930,9 @@
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
+      "confidence_score": 0.5,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_followgraph",
-      "confidence_score": 0.5
+      "target": "src_controllers_admin_followgraph"
     },
     {
       "relation": "contains",
@@ -21367,9 +22941,9 @@
       "source_location": "L399",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_languagecounts",
-      "confidence_score": 1.0
+      "target": "src_controllers_admin_languagecounts"
     },
     {
       "relation": "indirect_call",
@@ -21379,9 +22953,9 @@
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
+      "confidence_score": 0.5,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_listtraits",
-      "confidence_score": 0.5
+      "target": "src_controllers_admin_listtraits"
     },
     {
       "relation": "indirect_call",
@@ -21391,9 +22965,9 @@
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
+      "confidence_score": 0.5,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_listusers",
-      "confidence_score": 0.5
+      "target": "src_controllers_admin_listusers"
     },
     {
       "relation": "contains",
@@ -21402,9 +22976,9 @@
       "source_location": "L2",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_mongoose",
-      "confidence_score": 1.0
+      "target": "src_controllers_admin_mongoose"
     },
     {
       "relation": "contains",
@@ -21413,9 +22987,9 @@
       "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_mood",
-      "confidence_score": 1.0
+      "target": "src_controllers_admin_mood"
     },
     {
       "relation": "indirect_call",
@@ -21425,9 +22999,9 @@
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
+      "confidence_score": 0.5,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_openchat",
-      "confidence_score": 0.5
+      "target": "src_controllers_admin_openchat"
     },
     {
       "relation": "contains",
@@ -21436,9 +23010,9 @@
       "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_personalityservice",
-      "confidence_score": 1.0
+      "target": "src_controllers_admin_personalityservice"
     },
     {
       "relation": "contains",
@@ -21447,9 +23021,9 @@
       "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_personalitytrait",
-      "confidence_score": 1.0
+      "target": "src_controllers_admin_personalitytrait"
     },
     {
       "relation": "contains",
@@ -21458,9 +23032,9 @@
       "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_publicuser",
-      "confidence_score": 1.0
+      "target": "src_controllers_admin_publicuser"
     },
     {
       "relation": "contains",
@@ -21469,9 +23043,9 @@
       "source_location": "L304",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_sendprofilelink",
-      "confidence_score": 1.0
+      "target": "src_controllers_admin_sendprofilelink"
     },
     {
       "relation": "indirect_call",
@@ -21481,9 +23055,9 @@
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
+      "confidence_score": 0.5,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_setblocked",
-      "confidence_score": 0.5
+      "target": "src_controllers_admin_setblocked"
     },
     {
       "relation": "indirect_call",
@@ -21493,9 +23067,9 @@
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
+      "confidence_score": 0.5,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_setfriend",
-      "confidence_score": 0.5
+      "target": "src_controllers_admin_setfriend"
     },
     {
       "relation": "contains",
@@ -21504,9 +23078,9 @@
       "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_share",
-      "confidence_score": 1.0
+      "target": "src_controllers_admin_share"
     },
     {
       "relation": "contains",
@@ -21515,9 +23089,9 @@
       "source_location": "L230",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_translate_errors",
-      "confidence_score": 1.0
+      "target": "src_controllers_admin_translate_errors"
     },
     {
       "relation": "indirect_call",
@@ -21527,9 +23101,9 @@
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
+      "confidence_score": 0.5,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_translatenote",
-      "confidence_score": 0.5
+      "target": "src_controllers_admin_translatenote"
     },
     {
       "relation": "contains",
@@ -21538,9 +23112,9 @@
       "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_translateservice",
-      "confidence_score": 1.0
+      "target": "src_controllers_admin_translateservice"
     },
     {
       "relation": "contains",
@@ -21549,9 +23123,9 @@
       "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_user",
-      "confidence_score": 1.0
+      "target": "src_controllers_admin_user"
     },
     {
       "relation": "indirect_call",
@@ -21561,9 +23135,9 @@
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
+      "confidence_score": 0.5,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_usercharacteristics",
-      "confidence_score": 0.5
+      "target": "src_controllers_admin_usercharacteristics"
     },
     {
       "relation": "indirect_call",
@@ -21573,9 +23147,9 @@
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
+      "confidence_score": 0.5,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_usercharacteristicsanalysis",
-      "confidence_score": 0.5
+      "target": "src_controllers_admin_usercharacteristicsanalysis"
     },
     {
       "relation": "indirect_call",
@@ -21585,9 +23159,9 @@
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
+      "confidence_score": 0.5,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_userconnections",
-      "confidence_score": 0.5
+      "target": "src_controllers_admin_userconnections"
     },
     {
       "relation": "indirect_call",
@@ -21597,9 +23171,9 @@
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
+      "confidence_score": 0.5,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_usermoods",
-      "confidence_score": 0.5
+      "target": "src_controllers_admin_usermoods"
     },
     {
       "relation": "indirect_call",
@@ -21609,9 +23183,9 @@
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
+      "confidence_score": 0.5,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_userpersonality",
-      "confidence_score": 0.5
+      "target": "src_controllers_admin_userpersonality"
     },
     {
       "relation": "indirect_call",
@@ -21621,9 +23195,9 @@
       "weight": 1.0,
       "_origin": "ast",
       "context": "collection",
+      "confidence_score": 0.5,
       "source": "src_controllers_admin",
-      "target": "src_controllers_admin_usersupport",
-      "confidence_score": 0.5
+      "target": "src_controllers_admin_usersupport"
     },
     {
       "relation": "imports_from",
@@ -21633,9 +23207,9 @@
       "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin",
-      "target": "src_models_mood",
-      "confidence_score": 1.0
+      "target": "src_models_mood"
     },
     {
       "relation": "imports_from",
@@ -21645,9 +23219,9 @@
       "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin",
-      "target": "src_models_personality_trait",
-      "confidence_score": 1.0
+      "target": "src_models_personality_trait"
     },
     {
       "relation": "imports_from",
@@ -21657,9 +23231,9 @@
       "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin",
-      "target": "src_models_share",
-      "confidence_score": 1.0
+      "target": "src_models_share"
     },
     {
       "relation": "imports_from",
@@ -21669,9 +23243,9 @@
       "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin",
-      "target": "src_models_user",
-      "confidence_score": 1.0
+      "target": "src_models_user"
     },
     {
       "relation": "imports_from",
@@ -21681,9 +23255,9 @@
       "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin",
-      "target": "src_personality_service",
-      "confidence_score": 1.0
+      "target": "src_personality_service"
     },
     {
       "relation": "imports_from",
@@ -21693,9 +23267,9 @@
       "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin",
-      "target": "src_translate_service",
-      "confidence_score": 1.0
+      "target": "src_translate_service"
     },
     {
       "relation": "imports_from",
@@ -21729,9 +23303,9 @@
       "source_location": "L41",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin_listusers",
-      "target": "src_controllers_admin_escaperegex",
-      "confidence_score": 1.0
+      "target": "src_controllers_admin_escaperegex"
     },
     {
       "relation": "calls",
@@ -21741,9 +23315,9 @@
       "source_location": "L370",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin_followgraph",
-      "target": "src_controllers_admin_publicuser",
-      "confidence_score": 1.0
+      "target": "src_controllers_admin_publicuser"
     },
     {
       "relation": "calls",
@@ -21753,9 +23327,9 @@
       "source_location": "L179",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin_listusers",
-      "target": "src_controllers_admin_publicuser",
-      "confidence_score": 1.0
+      "target": "src_controllers_admin_publicuser"
     },
     {
       "relation": "calls",
@@ -21765,9 +23339,9 @@
       "source_location": "L435",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin_userconnections",
-      "target": "src_controllers_admin_publicuser",
-      "confidence_score": 1.0
+      "target": "src_controllers_admin_publicuser"
     },
     {
       "relation": "calls",
@@ -21777,9 +23351,9 @@
       "source_location": "L213",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin_usermoods",
-      "target": "src_controllers_admin_publicuser",
-      "confidence_score": 1.0
+      "target": "src_controllers_admin_publicuser"
     },
     {
       "relation": "calls",
@@ -21789,9 +23363,9 @@
       "source_location": "L328",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin_userpersonality",
-      "target": "src_controllers_admin_publicuser",
-      "confidence_score": 1.0
+      "target": "src_controllers_admin_publicuser"
     },
     {
       "relation": "calls",
@@ -21801,9 +23375,9 @@
       "source_location": "L167",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin_listusers",
-      "target": "src_controllers_admin_languagecounts",
-      "confidence_score": 1.0
+      "target": "src_controllers_admin_languagecounts"
     },
     {
       "relation": "calls",
@@ -21813,9 +23387,9 @@
       "source_location": "L299",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "src_controllers_admin_openchat",
-      "target": "src_controllers_admin_sendprofilelink",
-      "confidence_score": 1.0
+      "target": "src_controllers_admin_sendprofilelink"
     },
     {
       "relation": "imports_from",
@@ -21825,9 +23399,9 @@
       "source_location": "L278",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "src_backup_service",
-      "confidence_score": 1.0
+      "target": "src_backup_service"
     },
     {
       "relation": "imports_from",
@@ -21837,9 +23411,9 @@
       "source_location": "L277",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "src_controllers_backup",
-      "confidence_score": 1.0
+      "target": "src_controllers_backup"
     },
     {
       "relation": "imports_from",
@@ -21849,9 +23423,9 @@
       "source_location": "L129",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "src_controllers_settings",
-      "confidence_score": 1.0
+      "target": "src_controllers_settings"
     },
     {
       "relation": "imports_from",
@@ -21861,9 +23435,9 @@
       "source_location": "L722",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "src_middlewares_block_middleware",
-      "confidence_score": 1.0
+      "target": "src_middlewares_block_middleware"
     },
     {
       "relation": "imports_from",
@@ -21873,9 +23447,9 @@
       "source_location": "L276",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "src_models_app_config",
-      "confidence_score": 1.0
+      "target": "src_models_app_config"
     },
     {
       "relation": "imports_from",
@@ -21885,9 +23459,9 @@
       "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "src_models_mood",
-      "confidence_score": 1.0
+      "target": "src_models_mood"
     },
     {
       "relation": "imports_from",
@@ -21897,9 +23471,9 @@
       "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "src_models_share",
-      "confidence_score": 1.0
+      "target": "src_models_share"
     },
     {
       "relation": "imports_from",
@@ -21909,9 +23483,9 @@
       "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "src_models_user",
-      "confidence_score": 1.0
+      "target": "src_models_user"
     },
     {
       "relation": "imports_from",
@@ -21921,9 +23495,9 @@
       "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "src_personality_migrate",
-      "confidence_score": 1.0
+      "target": "src_personality_migrate"
     },
     {
       "relation": "imports_from",
@@ -21933,9 +23507,9 @@
       "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "src_personality_service",
-      "confidence_score": 1.0
+      "target": "src_personality_service"
     },
     {
       "relation": "imports_from",
@@ -21945,9 +23519,9 @@
       "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "src_server",
-      "confidence_score": 1.0
+      "target": "src_server"
     },
     {
       "relation": "imports_from",
@@ -21957,9 +23531,9 @@
       "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "src_utils_telegram",
-      "confidence_score": 1.0
+      "target": "src_utils_telegram"
     },
     {
       "relation": "imports_from",
@@ -21969,9 +23543,9 @@
       "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "test_helpers_db",
-      "confidence_score": 1.0
+      "target": "test_helpers_db"
     },
     {
       "relation": "contains",
@@ -21980,9 +23554,9 @@
       "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "test_webapp_api_test_api",
-      "confidence_score": 1.0
+      "target": "test_webapp_api_test_api"
     },
     {
       "relation": "contains",
@@ -21991,9 +23565,9 @@
       "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "test_webapp_api_test_app",
-      "confidence_score": 1.0
+      "target": "test_webapp_api_test_app"
     },
     {
       "relation": "contains",
@@ -22002,9 +23576,9 @@
       "source_location": "L2",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "test_webapp_api_test_assert",
-      "confidence_score": 1.0
+      "target": "test_webapp_api_test_assert"
     },
     {
       "relation": "contains",
@@ -22013,9 +23587,9 @@
       "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "test_webapp_api_test_cryptojs",
-      "confidence_score": 1.0
+      "target": "test_webapp_api_test_cryptojs"
     },
     {
       "relation": "contains",
@@ -22024,9 +23598,9 @@
       "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "test_webapp_api_test_db",
-      "confidence_score": 1.0
+      "target": "test_webapp_api_test_db"
     },
     {
       "relation": "contains",
@@ -22035,9 +23609,9 @@
       "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "test_webapp_api_test_ensurepersonalitycatalog",
-      "confidence_score": 1.0
+      "target": "test_webapp_api_test_ensurepersonalitycatalog"
     },
     {
       "relation": "contains",
@@ -22046,9 +23620,9 @@
       "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "test_webapp_api_test_mood",
-      "confidence_score": 1.0
+      "target": "test_webapp_api_test_mood"
     },
     {
       "relation": "contains",
@@ -22057,9 +23631,9 @@
       "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "test_webapp_api_test_personalityservice",
-      "confidence_score": 1.0
+      "target": "test_webapp_api_test_personalityservice"
     },
     {
       "relation": "contains",
@@ -22068,9 +23642,9 @@
       "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "test_webapp_api_test_settelegram",
-      "confidence_score": 1.0
+      "target": "test_webapp_api_test_settelegram"
     },
     {
       "relation": "contains",
@@ -22079,9 +23653,9 @@
       "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "test_webapp_api_test_share",
-      "confidence_score": 1.0
+      "target": "test_webapp_api_test_share"
     },
     {
       "relation": "contains",
@@ -22090,9 +23664,9 @@
       "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "test_webapp_api_test_signinitdata",
-      "confidence_score": 1.0
+      "target": "test_webapp_api_test_signinitdata"
     },
     {
       "relation": "contains",
@@ -22101,9 +23675,9 @@
       "source_location": "L34",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "test_webapp_api_test_takebigfive",
-      "confidence_score": 1.0
+      "target": "test_webapp_api_test_takebigfive"
     },
     {
       "relation": "contains",
@@ -22112,9 +23686,9 @@
       "source_location": "L1",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "test_webapp_api_test_test_describe_before_after_beforeeach",
-      "confidence_score": 1.0
+      "target": "test_webapp_api_test_test_describe_before_after_beforeeach"
     },
     {
       "relation": "contains",
@@ -22123,9 +23697,9 @@
       "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test",
-      "target": "test_webapp_api_test_user",
-      "confidence_score": 1.0
+      "target": "test_webapp_api_test_user"
     },
     {
       "relation": "calls",
@@ -22135,9 +23709,9 @@
       "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "test_webapp_api_test_api",
-      "target": "test_webapp_api_test_signinitdata",
-      "confidence_score": 1.0
+      "target": "test_webapp_api_test_signinitdata"
     },
     {
       "relation": "imports_from",
@@ -22602,18 +24176,6 @@
       "confidence_score": 1.0,
       "source": "src_bot",
       "target": "src_bot_telegraf"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/bot.js",
-      "source_location": "L61",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_bot",
-      "target": "src_broadcast_service"
     },
     {
       "relation": "imports_from",
@@ -24290,18 +25852,6 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L8",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_models_user"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
       "source_file": "src/characteristics/service.js",
       "source_location": "L6",
       "weight": 1.0,
@@ -24706,18 +26256,6 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L10",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
-      "target": "src_models_user"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
       "source_file": "test/characteristics/characteristics.test.js",
       "source_location": "L10",
       "weight": 1.0,
@@ -25001,18 +26539,6 @@
       "confidence_score": 1.0,
       "source": "test_yearly_yearly_test",
       "target": "src_models_user"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L12",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_reminders_service"
     },
     {
       "relation": "imports_from",
@@ -25517,18 +27043,6 @@
       "confidence_score": 1.0,
       "source": "src_reminders_service",
       "target": "src_utils_telegram"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L15",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
-      "target": "src_reminders_service"
     },
     {
       "relation": "imports_from",
@@ -26142,18 +27656,6 @@
       "_origin": "ast",
       "confidence_score": 1.0,
       "source": "test_ai_ai_test",
-      "target": "src_server"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L9",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
       "target": "src_server"
     },
     {
@@ -31627,18 +33129,6 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/controllers/index.js",
-      "source_location": "L10",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_controllers_index",
-      "target": "src_controllers_broadcast"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/controllers/index.js",
       "source_location": "L1",
       "weight": 1.0,
       "_origin": "ast",
@@ -32308,36 +33798,12 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L7",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_models_app_config"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
       "source_file": "src/controllers/backup.js",
       "source_location": "L2",
       "weight": 1.0,
       "_origin": "ast",
       "confidence_score": 1.0,
       "source": "src_controllers_backup",
-      "target": "src_models_app_config"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L2",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_controllers_broadcast",
       "target": "src_models_app_config"
     },
     {
@@ -32431,18 +33897,6 @@
       "_origin": "ast",
       "confidence_score": 1.0,
       "source": "test_backup_command_test",
-      "target": "src_models_app_config"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L11",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
       "target": "src_models_app_config"
     },
     {
@@ -34541,1058 +35995,6 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L7",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_appconfig"
-    },
-    {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L370",
-      "weight": 1.0,
-      "_origin": "ast",
-      "context": "collection",
-      "confidence_score": 0.5,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_audiencecount"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L172",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_audiencefilter"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L9",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_broadcast"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L10",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_broadcastdelivery"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L35",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_broadcastinputerror"
-    },
-    {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L370",
-      "weight": 1.0,
-      "_origin": "ast",
-      "context": "collection",
-      "confidence_score": 0.5,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_cancel"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L154",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_channelid"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L52",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_checklength"
-    },
-    {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L370",
-      "weight": 1.0,
-      "_origin": "ast",
-      "context": "collection",
-      "confidence_score": 0.5,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_create"
-    },
-    {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L370",
-      "weight": 1.0,
-      "_origin": "ast",
-      "context": "collection",
-      "confidence_score": 0.5,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_drain"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L252",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_errorcode"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L131",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_fileidof"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L247",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_finishifdone"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L179",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_flag"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L11",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_gettelegram"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L13",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_i18n"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L253",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_isblockederror"
-    },
-    {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L370",
-      "weight": 1.0,
-      "_origin": "ast",
-      "context": "collection",
-      "confidence_score": 0.5,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_kindfor"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L22",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_kinds"
-    },
-    {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L370",
-      "weight": 1.0,
-      "_origin": "ast",
-      "context": "collection",
-      "confidence_score": 0.5,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_messagefor"
-    },
-    {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L370",
-      "weight": 1.0,
-      "_origin": "ast",
-      "context": "collection",
-      "confidence_score": 0.5,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_normalize"
-    },
-    {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L370",
-      "weight": 1.0,
-      "_origin": "ast",
-      "context": "collection",
-      "confidence_score": 0.5,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_normalizeall"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L68",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_normalizevariant"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L24",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_orders"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L45",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_parsebutton"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L43",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_pause"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L42",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_pauseduntil"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L157",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_posttochannel"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L242",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_rate"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L12",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_reminders"
-    },
-    {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L370",
-      "weight": 1.0,
-      "_origin": "ast",
-      "context": "collection",
-      "confidence_score": 0.5,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_resend"
-    },
-    {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L370",
-      "weight": 1.0,
-      "_origin": "ast",
-      "context": "collection",
-      "confidence_score": 0.5,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_sendtest"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L106",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_sendto"
-    },
-    {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L370",
-      "weight": 1.0,
-      "_origin": "ast",
-      "context": "collection",
-      "confidence_score": 0.5,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_start"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L31",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_state"
-    },
-    {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L370",
-      "weight": 1.0,
-      "_origin": "ast",
-      "context": "collection",
-      "confidence_score": 0.5,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_stop"
-    },
-    {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L370",
-      "weight": 1.0,
-      "_origin": "ast",
-      "context": "collection",
-      "confidence_score": 0.5,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_uploadmedia"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L8",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_user"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L16",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_variant_langs"
-    },
-    {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L370",
-      "weight": 1.0,
-      "_origin": "ast",
-      "context": "collection",
-      "confidence_score": 0.5,
-      "source": "src_broadcast_service",
-      "target": "src_broadcast_service_view"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L13",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_i18n_index"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L9",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_models_broadcast"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L10",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_models_broadcast_delivery"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L11",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service",
-      "target": "src_utils_telegram"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L3",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_controllers_broadcast",
-      "target": "src_broadcast_service"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L14",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
-      "target": "src_broadcast_service"
-    },
-    {
-      "relation": "references",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L58",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "src_broadcast_service_normalize",
-      "target": "src_broadcast_service_kinds"
-    },
-    {
-      "relation": "references",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L71",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "src_broadcast_service_normalizevariant",
-      "target": "src_broadcast_service_kinds"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L36",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_broadcastinputerror",
-      "target": "src_broadcast_service_broadcastinputerror_constructor"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L261",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_drain",
-      "target": "src_broadcast_service_pauseduntil"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L334",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_view",
-      "target": "src_broadcast_service_pauseduntil"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L286",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_drain",
-      "target": "src_broadcast_service_pause"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L62",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_normalize",
-      "target": "src_broadcast_service_parsebutton"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L72",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_normalizevariant",
-      "target": "src_broadcast_service_parsebutton"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L63",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_normalize",
-      "target": "src_broadcast_service_checklength"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L99",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_normalizeall",
-      "target": "src_broadcast_service_checklength"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L200",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_create",
-      "target": "src_broadcast_service_normalize"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L94",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_normalizeall",
-      "target": "src_broadcast_service_normalize"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L327",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_view",
-      "target": "src_broadcast_service_normalize"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L97",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_normalizeall",
-      "target": "src_broadcast_service_normalizevariant"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L277",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_drain",
-      "target": "src_broadcast_service_messagefor"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L99",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_normalizeall",
-      "target": "src_broadcast_service_messagefor"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L229",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_sendtest",
-      "target": "src_broadcast_service_messagefor"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L182",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_create",
-      "target": "src_broadcast_service_normalizeall"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L227",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_sendtest",
-      "target": "src_broadcast_service_normalizeall"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L279",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_drain",
-      "target": "src_broadcast_service_sendto"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L161",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_posttochannel",
-      "target": "src_broadcast_service_sendto"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L228",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_sendtest",
-      "target": "src_broadcast_service_sendto"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L140",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_uploadmedia",
-      "target": "src_broadcast_service_kindfor"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L147",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_uploadmedia",
-      "target": "src_broadcast_service_fileidof"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L158",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_posttochannel",
-      "target": "src_broadcast_service_channelid"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L333",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_view",
-      "target": "src_broadcast_service_channelid"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L188",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_create",
-      "target": "src_broadcast_service_posttochannel"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L173",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_audiencecount",
-      "target": "src_broadcast_service_audiencefilter"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L190",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_create",
-      "target": "src_broadcast_service_audiencefilter"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L325",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_view",
-      "target": "src_broadcast_service_audiencefilter"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L329",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_view",
-      "target": "src_broadcast_service_audiencecount"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L184",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_create",
-      "target": "src_broadcast_service_flag"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L222",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_resend",
-      "target": "src_broadcast_service_create"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L262",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_drain",
-      "target": "src_broadcast_service_rate"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L359",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_start",
-      "target": "src_broadcast_service_rate"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L332",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_view",
-      "target": "src_broadcast_service_rate"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L304",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_drain",
-      "target": "src_broadcast_service_finishifdone"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L355",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_start",
-      "target": "src_broadcast_service_finishifdone"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L283",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_drain",
-      "target": "src_broadcast_service_errorcode"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L253",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_isblockederror",
-      "target": "src_broadcast_service_errorcode"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L291",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_drain",
-      "target": "src_broadcast_service_isblockederror"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L356",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_start",
-      "target": "src_broadcast_service_drain"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/broadcast/service.js",
-      "source_location": "L352",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_broadcast_service_start",
-      "target": "src_broadcast_service_stop"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
       "source_file": "src/commands/start.js",
       "source_location": "L2",
       "weight": 1.0,
@@ -35685,195 +36087,6 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L2",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_controllers_broadcast",
-      "target": "src_controllers_broadcast_appconfig"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L3",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_controllers_broadcast",
-      "target": "src_controllers_broadcast_broadcast"
-    },
-    {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L69",
-      "weight": 1.0,
-      "_origin": "ast",
-      "context": "collection",
-      "confidence_score": 0.5,
-      "source": "src_controllers_broadcast",
-      "target": "src_controllers_broadcast_cancel"
-    },
-    {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L69",
-      "weight": 1.0,
-      "_origin": "ast",
-      "context": "collection",
-      "confidence_score": 0.5,
-      "source": "src_controllers_broadcast",
-      "target": "src_controllers_broadcast_create"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L5",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_controllers_broadcast",
-      "target": "src_controllers_broadcast_fail"
-    },
-    {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L69",
-      "weight": 1.0,
-      "_origin": "ast",
-      "context": "collection",
-      "confidence_score": 0.5,
-      "source": "src_controllers_broadcast",
-      "target": "src_controllers_broadcast_list"
-    },
-    {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L69",
-      "weight": 1.0,
-      "_origin": "ast",
-      "context": "collection",
-      "confidence_score": 0.5,
-      "source": "src_controllers_broadcast",
-      "target": "src_controllers_broadcast_resend"
-    },
-    {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L69",
-      "weight": 1.0,
-      "_origin": "ast",
-      "context": "collection",
-      "confidence_score": 0.5,
-      "source": "src_controllers_broadcast",
-      "target": "src_controllers_broadcast_settings"
-    },
-    {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L69",
-      "weight": 1.0,
-      "_origin": "ast",
-      "context": "collection",
-      "confidence_score": 0.5,
-      "source": "src_controllers_broadcast",
-      "target": "src_controllers_broadcast_test"
-    },
-    {
-      "relation": "indirect_call",
-      "confidence": "INFERRED",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L69",
-      "weight": 1.0,
-      "_origin": "ast",
-      "context": "collection",
-      "confidence_score": 0.5,
-      "source": "src_controllers_broadcast",
-      "target": "src_controllers_broadcast_upload"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L37",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_controllers_broadcast_create",
-      "target": "src_controllers_broadcast_fail"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L49",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_controllers_broadcast_resend",
-      "target": "src_controllers_broadcast_fail"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L26",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_controllers_broadcast_test",
-      "target": "src_controllers_broadcast_fail"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L21",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_controllers_broadcast_upload",
-      "target": "src_controllers_broadcast_fail"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L54",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_controllers_broadcast_cancel",
-      "target": "src_controllers_broadcast_test"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/controllers/broadcast.js",
-      "source_location": "L43",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "src_controllers_broadcast_resend",
-      "target": "src_controllers_broadcast_test"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
       "source_file": "src/models/broadcast.js",
       "source_location": "L5",
       "weight": 1.0,
@@ -35892,18 +36105,6 @@
       "confidence_score": 1.0,
       "source": "src_models_broadcast",
       "target": "src_models_broadcast_mongoose"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L12",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
-      "target": "src_models_broadcast"
     },
     {
       "relation": "imports_from",
@@ -35938,207 +36139,6 @@
       "confidence_score": 1.0,
       "source": "src_models_broadcast_delivery",
       "target": "src_models_broadcast_delivery_mongoose"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L13",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
-      "target": "src_models_broadcast_delivery"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L16",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
-      "target": "src_utils_telegram"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L9",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
-      "target": "test_broadcast_broadcast_test_app"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L11",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
-      "target": "test_broadcast_broadcast_test_appconfig"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L2",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
-      "target": "test_broadcast_broadcast_test_assert"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L14",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
-      "target": "test_broadcast_broadcast_test_broadcast"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L13",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
-      "target": "test_broadcast_broadcast_test_broadcastdelivery"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L3",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
-      "target": "test_broadcast_broadcast_test_cryptojs"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L8",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
-      "target": "test_broadcast_broadcast_test_db"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L19",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
-      "target": "test_broadcast_broadcast_test_faketelegram"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L63",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
-      "target": "test_broadcast_broadcast_test_people"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L15",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
-      "target": "test_broadcast_broadcast_test_reminders"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L16",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
-      "target": "test_broadcast_broadcast_test_settelegram"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L34",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
-      "target": "test_broadcast_broadcast_test_signinitdata"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L1",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
-      "target": "test_broadcast_broadcast_test_test_describe_before_after_beforeeach"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L32",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
-      "target": "test_broadcast_broadcast_test_tgerror"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L10",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
-      "target": "test_broadcast_broadcast_test_user"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/broadcast/broadcast.test.js",
-      "source_location": "L8",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "test_broadcast_broadcast_test",
-      "target": "test_helpers_db"
     },
     {
       "relation": "imports_from",
@@ -57322,5 +57322,5 @@
       "source_file": "src/public/logo.jpeg"
     }
   ],
-  "built_at_commit": "e7f3c1950ea10ce68439a9f59666d7e08264b808"
+  "built_at_commit": "09ba4f44aaf9e0fb73f5bd10a299de8ae6edd780"
 }
