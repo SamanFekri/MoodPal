@@ -25,12 +25,19 @@ test/
 *.spec.js
 *.test.js
 
-# Optional: Ignore local environment and config files
+# Local environment and secrets: settings come from the environment at runtime
 .env
-.env.local
-.env.development
-.env.test
-.env.production
+.env.*
+*.pem
+*.key
+
+# CI, compose and tooling: not needed in the image
+.github/
+docker-compose*.yml
+.claude/
+.hyperframes/
+graphify-out/
+brag-output*/
 
 # Optional: Build artifacts
 dist/

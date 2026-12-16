@@ -1,6 +1,9 @@
 services:
   bot:
-    build: .
+    # built on GitHub Actions (.github/workflows/docker-images.yml); pick a version with IMAGE_TAG=sha-xxxx.
+    # To build here instead: docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+    image: ghcr.io/samanfekri/moodpal-bot:${IMAGE_TAG:-latest}
+    pull_policy: always
     environment:
       - BOT_TOKEN=${BOT_TOKEN}
       - BOT_USERNAME=${BOT_USERNAME}

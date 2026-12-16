@@ -1,0 +1,8 @@
+# Optional: build the image on this machine instead of pulling it from ghcr.io.
+#   docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+services:
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    pull_policy: build

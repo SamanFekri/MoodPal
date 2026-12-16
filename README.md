@@ -279,8 +279,26 @@ npm start
 ```
 
 ### Docker Deployment
+Images are built on GitHub Actions (`.github/workflows/docker-images.yml`) on every push to `main`, and pushed to `ghcr.io/samanfekri/moodpal-bot` with the tags `latest` and `sha-<short commit>`. The server only pulls and runs them.
+
+One time on the server, log in to the registry with a GitHub token that has `read:packages` (needed while the package is private):
 ```bash
-docker-compose up -d
+echo <token> | docker login ghcr.io -u <github-username> --password-stdin
+```
+
+Deploy (pulls the newest `latest` every time, settings come from `.env`):
+```bash
+docker compose up -d
+```
+
+Roll back to an earlier build (the tag is on the commit's Actions run and on the package page):
+```bash
+IMAGE_TAG=sha-1a2b3c4 docker compose up -d
+```
+
+To build on this machine instead of pulling:
+```bash
+docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
 ```
 
 ### Tests
