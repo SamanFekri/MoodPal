@@ -29,8 +29,11 @@ services:
       start_period: 60s
       retries: 3
     networks:
-      - shared-network
+      # the shared MongoDB (container shared-mongodb), reached as
+      # MONGODB_URI=mongodb://<user>:<password>@shared-mongodb:27017/moodpal?authSource=admin
+      - shared-db
 
 networks:
-  shared-network:
+  # created by the MongoDB compose project (networks.shared-db.name: shared-db); start that one first
+  shared-db:
     external: true

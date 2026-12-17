@@ -286,6 +286,11 @@ One time on the server, log in to the registry with a GitHub token that has `rea
 echo <token> | docker login ghcr.io -u <github-username> --password-stdin
 ```
 
+MongoDB runs as its own Compose project (container `shared-mongodb`, network `shared-db`, auth on). Start it first; the bot joins `shared-db` and connects by container name, so in `.env`:
+```bash
+MONGODB_URI=mongodb://<user>:<password>@shared-mongodb:27017/moodpal?authSource=admin
+```
+
 Deploy (pulls the newest `latest` every time, settings come from `.env`):
 ```bash
 docker compose up -d
