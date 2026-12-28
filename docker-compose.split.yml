@@ -1,0 +1,27 @@
+# Optional: run MoodPal in parts once one process isn't enough (see README "Running in parts").
+#   docker compose -f docker-compose.yml -f docker-compose.split.yml up -d
+# bot = the API (scale it: --scale bot=2 needs a proxy in front), poller = Telegram, worker = scheduled jobs.
+# Keep exactly one poller and one worker.
+services:
+  bot:
+    environment:
+      - ROLE=api
+  poller:
+    image: ghcr.io/samanfekri/moodpal-bot:${IMAGE_TAG:-latest}
+    pull_policy: always
+    env_file: .env
+    environment:
+      - ROLE=bot
+    restart: unless-stopped
+    networks: [shared-db]
+  worker:
+    image: ghcr.io/samanfekri/moodpal-bot:${IMAGE_TAG:-latest}
+    pull_policy: always
+    env_file: .env
+    environment:
+      - ROLE=worker
+      - STORAGE_DIR=/app/data/files
+    volumes:
+      - moodpal-files:/app/data/files
+    restart: unless-stopped
+    networks: [shared-db]

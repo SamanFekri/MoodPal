@@ -17,6 +17,20 @@ services:
       - SERVER_BASE_URL=${SERVER_BASE_URL:-https://moodpal.samanfekri.me}
       - WEEKLY_CRON_JOB_TIME=${WEEKLY_CRON_JOB_TIME}
       - KEY_ENCRYPTION_SECRET=${KEY_ENCRYPTION_SECRET}
+      # app logins (src/auth, src/identity); all optional: Telegram works without them
+      - AUTH_SECRET=${AUTH_SECRET:-}
+      - EMAIL_PROVIDER=${EMAIL_PROVIDER:-}
+      - EMAIL_FROM=${EMAIL_FROM:-}
+      - RESEND_API_KEY=${RESEND_API_KEY:-}
+      - POSTMARK_TOKEN=${POSTMARK_TOKEN:-}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-}
+      - MIN_APP_VERSION=${MIN_APP_VERSION:-}
+      - PUSH_PROVIDER=${PUSH_PROVIDER:-}
+      - ROLE=${ROLE:-all}
+      - STORAGE_DIR=/app/data/files
+    volumes:
+      # files the API hands out with signed links (exports for app users), kept across restarts
+      - moodpal-files:/app/data/files
     ports:
       - "8080:${SERVER_PORT}"
     restart: unless-stopped
@@ -32,6 +46,9 @@ services:
       # the shared MongoDB (container shared-mongodb), reached as
       # MONGODB_URI=mongodb://<user>:<password>@shared-mongodb:27017/moodpal?authSource=admin
       - shared-db
+
+volumes:
+  moodpal-files:
 
 networks:
   # created by the MongoDB compose project (networks.shared-db.name: shared-db); start that one first
