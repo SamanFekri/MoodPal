@@ -8,6 +8,8 @@ module.exports = async (ctx) => {
   try {
     // if there is a start parameter, it means that the user is coming from a link
     if (ctx.payload) {
+      // an app signing in, or an email account connecting this Telegram (src/commands/account.js)
+      if (await require('./account').startPayload(ctx, ctx.payload)) return;
       let params = ctx.payload.split('-');
       switch (params[0]) {
         case 'sm':

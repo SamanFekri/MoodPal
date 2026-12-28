@@ -2,6 +2,7 @@
 // and in bot messages they get about them. Admin views always show real names.
 const Nickname = require('../models/nickname');
 const User = require('../models/user');
+const { findUserByRef } = require('../identity');
 const Share = require('../models/share');
 
 const MAX_LENGTH = 32;
@@ -30,7 +31,7 @@ async function nameFor(ownerId, target, { first = false } = {}) {
 
 // set (or clear, with an empty name) owner's nickname for a friend they're connected to either way
 async function set(ownerId, targetTelegramId, name) {
-  const target = await User.findOne({ id: Number(targetTelegramId) }).select('_id').lean();
+  const target = await findUserByRef(targetTelegramId, { select: '_id', lean: true });
   if (!target || String(target._id) === String(ownerId)) throw new NicknameError('not_found');
   const linked = await Share.exists({ disabled: false, $or: [{ follower: ownerId, followed: target._id }, { follower: target._id, followed: ownerId }] });
   if (!linked) throw new NicknameError('not_connected');

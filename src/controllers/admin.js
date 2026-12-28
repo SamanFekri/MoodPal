@@ -1,6 +1,7 @@
 // Admin-only mini app API (req.user.is_admin, set by hand in the database).
 const mongoose = require('mongoose');
 const User = require('../models/user');
+const { findUserByRef } = require('../identity');
 const Mood = require('../models/mood');
 const Share = require('../models/share');
 const PersonalityTrait = require('../models/personality_trait');
@@ -13,7 +14,8 @@ const USERS_PAGE_SIZE = 20;
 const MOODS_PAGE_SIZE = 30;
 
 const publicUser = (u) => ({
-  id: u.id,
+  id: u.id ?? null,
+  user_id: String(u._id),
   fullname: [u.first_name, u.last_name].filter(Boolean).join(' '),
   username: u.username || null,
 });
@@ -197,7 +199,7 @@ const listUsers = async (req, res) => {
 
 // GET /api/admin/users/:telegramId/moods?before=<ISO date>&limit= — history, newest first, cursor paginated
 const userMoods = async (req, res) => {
-  const user = await User.findOne({ id: Number(req.params.telegramId) });
+  const user = await findUserByRef(req.params.telegramId);
   if (!user) return res.status(404).json({ error: 'not_found' });
   const limit = Math.min(100, Math.max(1, parseInt(req.query.limit, 10) || MOODS_PAGE_SIZE));
   const before = req.query.before ? new Date(req.query.before) : null;
@@ -221,7 +223,7 @@ const userMoods = async (req, res) => {
 
 // GET /api/admin/users/:telegramId/support — their support friends, hard moods and settings, and recent support messages (never notes)
 const userSupport = async (req, res) => {
-  const user = await User.findOne({ id: Number(req.params.telegramId) });
+  const user = await findUserByRef(req.params.telegramId);
   if (!user) return res.status(404).json({ error: 'not_found' });
   res.json(await require('../support/service').adminView(user._id));
 };
@@ -250,7 +252,7 @@ const translateNote = async (req, res) => {
 // POST /api/admin/users/:telegramId/friend   — admin follows the user (they appear in the admin's Friends tab)
 // DELETE /api/admin/users/:telegramId/friend — stop following
 const setFriend = async (req, res) => {
-  const user = await User.findOne({ id: Number(req.params.telegramId) });
+  const user = await findUserByRef(req.params.telegramId);
   if (!user) return res.status(404).json({ error: 'not_found' });
   if (String(user._id) === String(req.user._id)) return res.status(400).json({ error: 'cannot_friend_self' });
 
@@ -265,7 +267,7 @@ const setFriend = async (req, res) => {
 // POST /api/admin/users/:telegramId/block   — block a user (bot ignores them, mini app refuses)
 // DELETE /api/admin/users/:telegramId/block — unblock
 const setBlocked = async (req, res) => {
-  const user = await User.findOne({ id: Number(req.params.telegramId) });
+  const user = await findUserByRef(req.params.telegramId);
   if (!user) return res.status(404).json({ error: 'not_found' });
   if (String(user._id) === String(req.user._id)) return res.status(400).json({ error: 'cannot_block_self' });
   if (user.is_admin) return res.status(400).json({ error: 'cannot_block_admin' });
@@ -281,7 +283,7 @@ const setBlocked = async (req, res) => {
 //    button that opens their profile by id, and the app closes onto that message.
 //    A username they removed is cleared, so the admin sheet stops showing it.
 const openChat = async (req, res) => {
-  const user = await User.findOne({ id: Number(req.params.telegramId) }).lean();
+  const user = await findUserByRef(req.params.telegramId, { lean: true });
   if (!user) return res.status(404).json({ error: 'not_found' });
   const { getTelegram } = require('../utils/telegram');
   let chat = null;
@@ -323,7 +325,7 @@ const sendProfileLink = async (req, res, user, telegram) => {
 
 // GET /api/admin/users/:telegramId/personality — anyone's profile, regardless of their sharing setting
 const userPersonality = async (req, res) => {
-  const user = await User.findOne({ id: Number(req.params.telegramId) });
+  const user = await findUserByRef(req.params.telegramId);
   if (!user) return res.status(404).json({ error: 'not_found' });
   res.json({ user: publicUser(user), shared: Boolean(user.is_personality_shared), profile: await personalityService.getProfileView(user._id) });
 };
@@ -405,7 +407,7 @@ async function languageCounts() {
 }
 
 const userConnections = async (req, res) => {
-  const user = await User.findOne({ id: Number(req.params.telegramId) }).lean();
+  const user = await findUserByRef(req.params.telegramId, { lean: true });
   if (!user) return res.status(404).json({ error: 'not_found' });
 
   const shares = await Share.find({ disabled: false, $or: [{ follower: user._id }, { followed: user._id }] })
@@ -476,7 +478,7 @@ const CHARACTERISTICS_ERRORS = {
 // GET /api/admin/users/:telegramId/characteristics — the latest analysis, the history, and whether
 // one can be calculated (a key is available)
 const userCharacteristics = async (req, res) => {
-  const user = await User.findOne({ id: Number(req.params.telegramId) });
+  const user = await findUserByRef(req.params.telegramId);
   if (!user) return res.status(404).json({ error: 'not_found' });
   const [latest, history, key] = await Promise.all([
     characteristicsService.latest(user._id),
@@ -488,7 +490,7 @@ const userCharacteristics = async (req, res) => {
 
 // GET /api/admin/users/:telegramId/characteristics/:analysisId — one past analysis
 const userCharacteristicsAnalysis = async (req, res) => {
-  const user = await User.findOne({ id: Number(req.params.telegramId) });
+  const user = await findUserByRef(req.params.telegramId);
   if (!user) return res.status(404).json({ error: 'not_found' });
   const analysis = await characteristicsService.get(user._id, req.params.analysisId);
   if (!analysis) return res.status(404).json({ error: 'not_found' });
@@ -497,7 +499,7 @@ const userCharacteristicsAnalysis = async (req, res) => {
 
 // POST /api/admin/users/:telegramId/calculate-characteristics — runs a new analysis (calls OpenAI)
 const calculateCharacteristics = async (req, res) => {
-  const user = await User.findOne({ id: Number(req.params.telegramId) });
+  const user = await findUserByRef(req.params.telegramId);
   if (!user) return res.status(404).json({ error: 'not_found' });
   try {
     const analysis = await characteristicsService.calculate(user, req.user._id);
