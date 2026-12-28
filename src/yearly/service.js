@@ -59,7 +59,25 @@ function placeOf(chatId) {
   const i = line.findIndex(r => r.chatId === chatId);
   return i < 0 ? -1 : i + (current ? 1 : 0);
 }
-const isFresh = (cached, total) => Boolean(cached && cached.moods === total && Date.now() - new Date(cached.made_at).getTime() < REUSE_MS);
+// An app account without Telegram is in the queue as "app:<user id>": the video goes to its app inbox
+// (a stored file, with push) instead of a chat, and its progress is read by the app (statusOf).
+const APP = 'app:';
+const isApp = (chatId) => typeof chatId === 'string' && chatId.startsWith(APP);
+const chatOf = (user) => (typeof user.id === 'number' ? user.id : `${APP}${user._id}`);
+const plain = (html) => String(html || '').replace(/<[^>]+>/g, '');
+// a message for the chat; for an app account only the ones that matter (inbox: true) reach its inbox
+async function say(chatId, text, { inbox = false } = {}) {
+  if (!isApp(chatId)) return getTelegram().sendMessage(chatId, text).catch(() => null);
+  if (inbox) await require('../notify').notify(await User.findById(chatId.slice(APP.length)), { kind: 'yearly', telegram: false, text: plain(text) }).catch(() => {});
+  return null;
+}
+// the kept video can be sent again: a Telegram copy for chats, a stored copy for app accounts
+const isFresh = (cached, total, chatId) => Boolean(cached && cached.moods === total && Date.now() - new Date(cached.made_at).getTime() < REUSE_MS
+  && (chatId === undefined || (isApp(chatId) ? cached.file_key && require('../storage').exists(cached.file_key) : cached.file_id)));
+async function toApp(chatId, key, caption, year) {
+  const user = await User.findById(chatId.slice(APP.length));
+  await require('../notify').notify(user, { kind: 'yearly', title: `Year in Moods ${year}`, telegram: false, text: plain(caption), file: { key, name: `moodpal-${year}.mp4`, type: 'video/mp4' } });
+}
 const progressEdit = (req, text) => req.progress && getTelegram().editMessageText(req.chatId, req.progress.message_id, undefined, text).catch(() => {});
 
 async function work() {
@@ -88,10 +106,11 @@ async function make(req) {
   const stats = await yearStats(subjectId, year);
   // someone else's request (an admin preview, say) may have just made it
   const cached = await YearlyVideo.findOne({ user: subjectId, year }).lean();
-  if (isFresh(cached, stats.total)) {
-    await tg.sendVideo(chatId, cached.file_id, { caption: req.caption, parse_mode: 'HTML', supports_streaming: true });
+  if (isFresh(cached, stats.total, chatId)) {
+    if (isApp(chatId)) await toApp(chatId, cached.file_key, req.caption, year);
+    else await tg.sendVideo(chatId, cached.file_id, { caption: req.caption, parse_mode: 'HTML', supports_streaming: true });
     progressEdit(req, msgs.yearlyReadyMsg());
-    return { status: 'cached', moods: cached.moods, file_id: cached.file_id };
+    return { status: 'cached', moods: cached.moods, file_id: cached.file_id || null };
   }
   fs.mkdirSync(TMP, { recursive: true });
   const out = path.join(TMP, `${subjectId}-${year}-${Date.now()}.mp4`);
@@ -113,11 +132,23 @@ async function make(req) {
         if (pct !== lastPct && Date.now() - lastEdit >= EDIT_EVERY_MS) { lastPct = pct; lastEdit = Date.now(); progressEdit(req, msgs.yearlyMakingMsg(year, pct, 0)); }
       },
     })]);
+    if (isApp(chatId)) {
+      const storage = require('../storage');
+      const key = await storage.put(await fs.promises.readFile(video.path), { name: `year-in-moods-${year}.mp4`, ext: '.mp4' });
+      // a new copy replaces the old one; the Telegram copy, made from older numbers, is no longer reused
+      const old = await YearlyVideo.findOneAndUpdate({ user: subjectId, year }, { file_key: key, file_id: null, moods: stats.total, made_at: new Date() }, { upsert: true }).lean();
+      if (old?.file_key && old.file_key !== key) storage.remove(old.file_key);
+      await toApp(chatId, key, req.caption, year);
+      return { status: 'sent', moods: stats.total, file_id: null };
+    }
     const sent = await tg.sendVideo(chatId, { source: fs.createReadStream(video.path) }, {
       caption: req.caption, parse_mode: 'HTML', supports_streaming: true, width: video.width, height: video.height, duration: video.duration,
     });
     const fileId = sent?.video?.file_id || sent?.document?.file_id;
-    if (fileId) await YearlyVideo.updateOne({ user: subjectId, year }, { file_id: fileId, moods: stats.total, made_at: new Date() }, { upsert: true });
+    if (fileId) {
+      const old = await YearlyVideo.findOneAndUpdate({ user: subjectId, year }, { file_id: fileId, file_key: null, moods: stats.total, made_at: new Date() }, { upsert: true }).lean();
+      if (old?.file_key) require('../storage').remove(old.file_key);
+    }
     progressEdit(req, msgs.yearlyReadyMsg());
     return { status: 'sent', moods: stats.total, file_id: fileId || null };
   } catch (error) {
@@ -145,21 +176,22 @@ async function deliver({ subjectId, chatId, year = state.year, preview = false }
   const tg = getTelegram();
   const place = placeOf(chatId);
   if (place >= 0) {
-    await tg.sendMessage(chatId, msgs.yearlyInLineMsg(place)).catch(() => {});
+    await say(chatId, msgs.yearlyInLineMsg(place));
     return { status: 'already_queued', place };
   }
   const subject = await User.findById(subjectId).select('first_name username').lean();
   const stats = await yearStats(subjectId, year);
   if (!stats.enough) {
-    await tg.sendMessage(chatId, preview ? `${subject?.first_name || 'They'} only have ${stats.total} moods in ${year}; a video needs ${MIN_MOODS}.` : msgs.yearlyNotEnoughMsg(year, MIN_MOODS, stats.total)).catch(() => {});
+    await say(chatId, preview ? `${subject?.first_name || 'They'} only have ${stats.total} moods in ${year}; a video needs ${MIN_MOODS}.` : msgs.yearlyNotEnoughMsg(year, MIN_MOODS, stats.total), { inbox: true });
     return { status: 'not_enough', moods: stats.total };
   }
   const caption = preview ? msgs.yearlyAdminCaption(subject?.first_name || 'Their', year) : msgs.yearlyCaption(year, bot());
 
   const cached = await YearlyVideo.findOne({ user: subjectId, year }).lean();
-  if (isFresh(cached, stats.total)) {
-    await tg.sendVideo(chatId, cached.file_id, { caption, parse_mode: 'HTML', supports_streaming: true });
-    return { status: 'cached', moods: cached.moods, file_id: cached.file_id };
+  if (isFresh(cached, stats.total, chatId)) {
+    if (isApp(chatId)) await toApp(chatId, cached.file_key, caption, year);
+    else await tg.sendVideo(chatId, cached.file_id, { caption, parse_mode: 'HTML', supports_streaming: true });
+    return { status: 'cached', moods: cached.moods, file_id: cached.file_id || null };
   }
 
   // checked again after the awaits above, so two quick taps still make only one request
@@ -167,7 +199,7 @@ async function deliver({ subjectId, chatId, year = state.year, preview = false }
   return new Promise((resolve) => {
     const req = { chatId, subjectId, year, preview, caption, progress: null, resolve, name: subject?.first_name || subject?.username || 'Someone', asked_at: new Date(), percent: 0 };
     line.push(req);
-    tg.sendMessage(chatId, msgs.yearlyMakingMsg(year, 0, queued() - 1)).catch(() => null)
+    say(chatId, msgs.yearlyMakingMsg(year, 0, queued() - 1))
       .then((m) => { req.progress = m; work(); });
   });
 }
@@ -185,13 +217,14 @@ const logRequest = (fields) => YearlyRequest.create(fields).catch((e) => { conso
 // from the bot or the mini app: the person's own video, if it's open to them
 async function requestOwn(user, { year } = {}) {
   const y = year || state.year;
+  const chatId = chatOf(user);
   if (!available(user)) {
-    await getTelegram().sendMessage(user.id, msgs.yearlyNotYetMsg()).catch(() => {});
+    await say(chatId, msgs.yearlyNotYetMsg());
     await logRequest({ user: user._id, year: y, status: 'not_open', done_at: new Date() });
     return { status: 'not_open' };
   }
-  const log = placeOf(user.id) >= 0 ? null : await logRequest({ user: user._id, year: y });
-  const result = await deliver({ subjectId: user._id, chatId: user.id, year: y });
+  const log = placeOf(chatId) >= 0 ? null : await logRequest({ user: user._id, year: y });
+  const result = await deliver({ subjectId: user._id, chatId, year: y });
   if (log) {
     // asking again while theirs waits: the first request already covers it
     if (result.status === 'already_queued') await YearlyRequest.deleteOne({ _id: log._id }).catch(() => {});
@@ -216,8 +249,9 @@ async function requestsView({ page = 1, limit = 20, year = state.year } = {}) {
     year, page, pages, total, people: askers.length,
     requests: list.map(r => ({
       id: r._id, status: r.status, moods: r.moods, asked_at: r.asked_at, done_at: r.done_at,
-      user: r.user ? { id: r.user.id, name: [r.user.first_name, r.user.last_name].filter(Boolean).join(' ') || `id ${r.user.id}`, username: r.user.username || null } : null,
+      user: r.user ? { id: r.user.id, name: [r.user.first_name, r.user.last_name].filter(Boolean).join(' ') || (r.user.id ? `id ${r.user.id}` : "App user"), username: r.user.username || null } : null,
       has_video: Boolean(r.file_id || (r.user && kept.has(String(r.user._id)))),
+      user_id: r.user ? String(r.user._id) : null,
     })),
   };
 }
@@ -226,10 +260,14 @@ async function requestsView({ page = 1, limit = 20, year = state.year } = {}) {
 async function sendRequestVideo(adminChatId, id) {
   const r = await YearlyRequest.findById(id).populate('user', 'first_name username').lean();
   if (!r) return { error: 'not_found' };
-  const fileId = r.file_id || (r.user && (await YearlyVideo.findOne({ user: r.user._id, year: r.year }).lean())?.file_id);
-  if (!fileId) return { error: 'no_video' };
+  const kept = r.user ? await YearlyVideo.findOne({ user: r.user._id, year: r.year }).lean() : null;
+  const fileId = r.file_id || kept?.file_id;
+  // an app account's video is a stored file: sent to the admin from there
+  const storage = require('../storage');
+  const stored = !fileId && kept?.file_key && storage.exists(kept.file_key) ? storage.pathOf(kept.file_key) : null;
+  if (!fileId && !stored) return { error: 'no_video' };
   const name = r.user?.first_name || r.user?.username || 'Their';
-  await getTelegram().sendVideo(adminChatId, fileId, { caption: msgs.yearlyAdminCaption(name, r.year), parse_mode: 'HTML', supports_streaming: true });
+  await getTelegram().sendVideo(adminChatId, fileId || { source: fs.createReadStream(stored) }, { caption: msgs.yearlyAdminCaption(name, r.year), parse_mode: 'HTML', supports_streaming: true });
   return { ok: true };
 }
 async function adminView() {
@@ -305,4 +343,5 @@ async function start({ log = console.log } = {}) {
   log(`✨ Year in Moods ${state.enabled ? 'open to everyone' : 'admins only'} (${state.year})`);
 }
 
-module.exports = { state, load, start, available, deliver, requestOwn, adminView, requestsView, sendRequestVideo, logRequest, updateSettings, resetYear, restartCurrent, statusOf, _setRenderer, REUSE_MS };
+module.exports = {
+  chatOf, state, load, start, available, deliver, requestOwn, adminView, requestsView, sendRequestVideo, logRequest, updateSettings, resetYear, restartCurrent, statusOf, _setRenderer, REUSE_MS };

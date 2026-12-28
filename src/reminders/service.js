@@ -166,7 +166,7 @@ const errorCode = (e) => e?.response?.error_code ?? e?.code;
 const isBlockedError = (e) => errorCode(e) === 403 || (errorCode(e) === 400 && /chat not found|user is deactivated/i.test(e?.description || e?.message || ''));
 
 async function sendJob(job, s, now) {
-  const user = await User.findById(job.user).select('id is_blocked reminder language').lean();
+  const user = await User.findById(job.user).select('id is_blocked reminder language identities').lean();
   const scheduled = job.kind === 'scheduled';
   let skip = null;
   if (!user) skip = 'user_gone';
@@ -180,7 +180,9 @@ async function sendJob(job, s, now) {
 
   try {
     const { text, extra } = reminderMessage(user.language);
-    await getTelegram().sendMessage(user.id, text, extra);
+    if (typeof user.id === 'number') await getTelegram().sendMessage(user.id, text, extra);
+    // an app account without Telegram: push + inbox instead (src/notify)
+    else await require('../notify').notify(user, { kind: 'reminder', text: text.replace(/<[^>]+>/g, ''), telegram: false });
     await ReminderJob.updateOne({ _id: job._id }, { status: 'sent', sent_at: new Date(), reason: null });
     await User.updateOne({ _id: user._id }, { 'reminder.last_sent_at': new Date() });
     return 'sent';

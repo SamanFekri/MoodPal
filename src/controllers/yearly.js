@@ -2,14 +2,15 @@
 // arrive in the bot chat, so these answer right away.
 const yearly = require('../yearly/service');
 const User = require('../models/user');
+const { findUserByRef } = require('../identity');
 
 const background = (p) => p.catch(error => console.error('Year in Moods request failed:', error.message));
 
 // GET /api/me/yearly
 // making: where my video is right now ({ place, percent }), or null
-const getMine = (req, res) => res.json({ available: yearly.available(req.user), year: yearly.state.year, enabled: yearly.state.enabled, making: yearly.statusOf(req.user.id) });
+const getMine = (req, res) => res.json({ available: yearly.available(req.user), year: yearly.state.year, enabled: yearly.state.enabled, making: yearly.statusOf(yearly.chatOf(req.user)) });
 
-// POST /api/me/yearly — make mine; it arrives in my chat with the bot
+// POST /api/me/yearly — make mine; it arrives in my chat with the bot (an app account: in its app inbox)
 const requestMine = (req, res) => {
   if (!yearly.available(req.user)) {
     background(yearly.logRequest({ user: req.user._id, year: yearly.state.year, status: 'not_open', done_at: new Date() }));
@@ -45,9 +46,9 @@ const restartCurrent = async (req, res) => {
 
 // POST /api/admin/users/:telegramId/yearly — their video, sent to the admin's own chat to check
 const previewFor = async (req, res) => {
-  const subject = await User.findOne({ id: Number(req.params.telegramId) }).select('_id').lean();
+  const subject = await findUserByRef(req.params.telegramId, { select: '_id', lean: true });
   if (!subject) return res.status(404).json({ error: 'not_found' });
-  background(yearly.deliver({ subjectId: subject._id, chatId: req.user.id, preview: String(subject._id) !== String(req.user._id) }));
+  background(yearly.deliver({ subjectId: subject._id, chatId: yearly.chatOf(req.user), preview: String(subject._id) !== String(req.user._id) }));
   res.json({ ok: true });
 };
 
