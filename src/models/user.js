@@ -1,12 +1,27 @@
 const mongoose = require('mongoose');
 const { encrypt, decrypt } = require('../utils/secret');
 
+// One way to log in to a MoodPal account (src/identity). A user has one or more: their Telegram account,
+// an email, later Apple or Google. (provider, subject) belongs to at most one user.
+const identitySchema = new mongoose.Schema({
+  provider: { type: String, enum: ['telegram', 'email', 'apple', 'google'], required: true },
+  subject: { type: String, required: true },     // telegram: the user id as text; email: lowercased address
+  verified_at: { type: Date, default: Date.now },
+  linked_at: { type: Date, default: Date.now },
+}, { _id: false });
+
 const userSchema = new mongoose.Schema({
+  // The Telegram user id, for the bot and the mini app. Only Telegram users have it: someone who signed
+  // up with email has none until they connect Telegram. The MoodPal id is _id.
   id: {
     type: Number,
-    required: true,
-    unique: true
+    default: undefined
   },
+  identities: { type: [identitySchema], default: [] },
+  // active; merged (moved into merged_into, see src/identity/merge.js); deleted (account deleted)
+  status: { type: String, enum: ['active', 'merged', 'deleted'], default: 'active' },
+  merged_into: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
+  deleted_at: { type: Date, default: null },
   username: {
     type: String
   },
@@ -159,10 +174,23 @@ const userSchema = new mongoose.Schema({
   },
 }, { timestamps: true });
 
+// unique only when present: email-only users have no Telegram id (migration 001 replaced the old index)
+userSchema.index({ id: 1 }, { name: 'telegram_id_unique', unique: true, partialFilterExpression: { id: { $type: 'number' } } });
+// one login (a Telegram account, an email) belongs to one user; users without identities aren't indexed
+userSchema.index({ 'identities.provider': 1, 'identities.subject': 1 }, { name: 'identity_unique', unique: true, partialFilterExpression: { 'identities.provider': { $exists: true } } });
 userSchema.index({ 'reminder.next_at': 1 });
 userSchema.index({ 'weekly_review.next_at': 1 });
 
 // One-off: give users created before last_active_at existed a sensible value
+// a Telegram user always has their Telegram identity (new users from the bot, tests, scripts)
+userSchema.pre('save', function () {
+  if (typeof this.id === 'number' && !this.identities.some(i => i.provider === 'telegram')) {
+    this.identities.push({ provider: 'telegram', subject: String(this.id), verified_at: this.createdAt || new Date(), linked_at: this.createdAt || new Date() });
+  }
+});
+
+userSchema.methods.identity = function (provider) { return (this.identities || []).find(i => i.provider === provider) || null; };
+
 userSchema.statics.backfillLastActive = async function() {
   const result = await this.updateMany(
     { last_active_at: { $exists: false } },

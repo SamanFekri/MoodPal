@@ -1,0 +1,216 @@
+openapi: 3.1.0
+info:
+  title: MoodPal API
+  version: "1.0"
+  description: |
+    The API the MoodPal mini app and apps use. Served at /api/v1 (and, for the Telegram mini app, at /api).
+    Auth: either `Authorization: Bearer <access_token>` (apps, from /auth/*) or `X-Telegram-Init-Data`
+    (the Telegram mini app). Wherever a path takes `{user}`, a MoodPal user id (24 hex) or a Telegram id works.
+    Errors are JSON: `{ "error": "<code>" }`. Optional headers: `Idempotency-Key` on writes,
+    `X-App-Version` (older than the server's minimum gets 426 upgrade_required).
+servers:
+  - url: /api/v1
+security:
+  - bearer: []
+  - telegramInitData: []
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+    telegramInitData: { type: apiKey, in: header, name: X-Telegram-Init-Data }
+  schemas:
+    Error:
+      type: object
+      properties: { error: { type: string } }
+    Device:
+      type: object
+      properties:
+        name: { type: string, example: "Saman's iPhone" }
+        platform: { type: string, enum: [ios, android, web] }
+        app_version: { type: string, example: "1.0.0" }
+    Tokens:
+      type: object
+      properties:
+        access_token: { type: string }
+        expires_in: { type: integer, description: seconds }
+        refresh_token: { type: string }
+        token_type: { type: string, example: Bearer }
+        session_id: { type: string }
+        account: { $ref: '#/components/schemas/Account' }
+    Identity:
+      type: object
+      properties:
+        provider: { type: string, enum: [telegram, email, apple, google] }
+        subject: { type: [string, "null"] }
+        linked_at: { type: string, format: date-time }
+    Account:
+      type: object
+      properties:
+        user_id: { type: string }
+        telegram_id: { type: [integer, "null"] }
+        name: { type: [string, "null"] }
+        username: { type: [string, "null"] }
+        language: { type: [string, "null"] }
+        email: { type: [string, "null"] }
+        identities: { type: array, items: { $ref: '#/components/schemas/Identity' } }
+        is_admin: { type: boolean }
+    Summary:
+      type: object
+      properties:
+        user_id: { type: string }
+        name: { type: [string, "null"] }
+        logins: { type: array, items: { type: string } }
+        moods: { type: integer }
+        friends: { type: integer }
+        since: { type: [string, "null"], format: date-time }
+    InboxItem:
+      type: object
+      properties:
+        id: { type: string }
+        kind: { type: string, example: export }
+        title: { type: [string, "null"] }
+        body: { type: string }
+        data: { type: [object, "null"] }
+        file: { type: [object, "null"], properties: { name: { type: string }, type: { type: string }, url: { type: string, description: signed, expires } } }
+        read: { type: boolean }
+        created_at: { type: string, format: date-time }
+  responses:
+    Err: { description: Error, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+paths:
+  /auth/telegram:
+    post:
+      summary: Trade Telegram mini app initData for tokens
+      security: []
+      requestBody: { content: { application/json: { schema: { type: object, properties: { initData: { type: string }, device: { $ref: '#/components/schemas/Device' } }, required: [initData] } } } }
+      responses: { '200': { description: Signed in, content: { application/json: { schema: { $ref: '#/components/schemas/Tokens' } } } }, '401': { $ref: '#/components/responses/Err' } }
+  /auth/telegram/start:
+    post:
+      summary: Start "Sign in with Telegram" from an app
+      description: Open `url` (the bot asks the person to approve), then poll /auth/telegram/poll every 2 seconds.
+      security: []
+      requestBody: { content: { application/json: { schema: { type: object, properties: { device: { $ref: '#/components/schemas/Device' } } } } } }
+      responses: { '200': { description: Started, content: { application/json: { schema: { type: object, properties: { url: { type: string }, poll_token: { type: string }, expires_in: { type: integer } } } } } } }
+  /auth/telegram/poll:
+    post:
+      summary: Collect the session once the bot approved it
+      security: []
+      requestBody: { content: { application/json: { schema: { type: object, properties: { poll_token: { type: string }, device: { $ref: '#/components/schemas/Device' } }, required: [poll_token] } } } }
+      responses:
+        '200': { description: Approved, content: { application/json: { schema: { $ref: '#/components/schemas/Tokens' } } } }
+        '202': { description: Still waiting }
+        '410': { description: 'declined, expired or already used', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /auth/email/start:
+    post:
+      summary: Email a 6-digit sign-in code
+      security: []
+      requestBody: { content: { application/json: { schema: { type: object, properties: { email: { type: string }, language: { type: string, enum: [en, fa, ru] } }, required: [email] } } } }
+      responses: { '200': { description: Sent }, '400': { $ref: '#/components/responses/Err' }, '429': { $ref: '#/components/responses/Err' }, '503': { description: email_not_configured } }
+  /auth/email/verify:
+    post:
+      summary: Sign in with the code (makes an account for a new email)
+      security: []
+      requestBody: { content: { application/json: { schema: { type: object, properties: { email: { type: string }, code: { type: string }, device: { $ref: '#/components/schemas/Device' }, language: { type: string } }, required: [email, code] } } } }
+      responses: { '200': { description: Signed in, content: { application/json: { schema: { $ref: '#/components/schemas/Tokens' } } } }, '201': { description: New account, signed in }, '400': { description: invalid_code }, '429': { description: too_many_attempts } }
+  /auth/refresh:
+    post:
+      summary: New tokens; the old refresh token stops working (using it again ends the session)
+      security: []
+      requestBody: { content: { application/json: { schema: { type: object, properties: { refresh_token: { type: string } }, required: [refresh_token] } } } }
+      responses: { '200': { description: New tokens, content: { application/json: { schema: { $ref: '#/components/schemas/Tokens' } } } }, '401': { description: 'invalid_refresh, expired, refresh_reused' } }
+  /auth/logout:
+    post: { summary: End this session, responses: { '200': { description: OK } } }
+  /me/account:
+    get: { summary: The account and its logins, responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Account' } } } } } }
+  /me/account/email/start:
+    post:
+      summary: Email a code to add this email to the account
+      requestBody: { content: { application/json: { schema: { type: object, properties: { email: { type: string } }, required: [email] } } } }
+      responses: { '200': { description: Sent } }
+  /me/account/email/verify:
+    post:
+      summary: Add the email with its code
+      requestBody: { content: { application/json: { schema: { type: object, properties: { email: { type: string }, code: { type: string } }, required: [email, code] } } } }
+      responses:
+        '200': { description: Added, content: { application/json: { schema: { $ref: '#/components/schemas/Account' } } } }
+        '409':
+          description: The email has its own account (merge_required), or this account already has an email
+          content: { application/json: { schema: { type: object, properties: { error: { type: string, example: merge_required }, merge_token: { type: string }, mine: { $ref: '#/components/schemas/Summary' }, theirs: { $ref: '#/components/schemas/Summary' }, expires_in: { type: integer } } } } }
+  /me/account/merge:
+    post:
+      summary: Merge the other account into one (after merge_required)
+      requestBody: { content: { application/json: { schema: { type: object, properties: { merge_token: { type: string } }, required: [merge_token] } } } }
+      responses: { '200': { description: Merged }, '409': { description: 'both_telegram, both_have_email' } }
+  /me/account/telegram/start:
+    post:
+      summary: A t.me link that connects Telegram to this account (the bot asks to confirm; then GET /me/account)
+      responses: { '200': { description: OK, content: { application/json: { schema: { type: object, properties: { url: { type: string }, expires_in: { type: integer } } } } } }, '409': { description: already_has_telegram } }
+  /me/account/identities/{provider}:
+    delete:
+      summary: Remove a login (never the last one)
+      parameters: [{ name: provider, in: path, required: true, schema: { type: string, enum: [telegram, email, apple, google] } }]
+      responses: { '200': { description: Removed }, '409': { description: 'last_identity, not_linked' } }
+  /me/sessions:
+    get: { summary: Signed-in devices, responses: { '200': { description: OK } } }
+    delete: { summary: Sign out every other device, responses: { '200': { description: OK } } }
+  /me/sessions/{id}:
+    delete:
+      summary: Sign out one device
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { '200': { description: OK }, '404': { $ref: '#/components/responses/Err' } }
+  /me/inbox:
+    get:
+      summary: Messages for app accounts (what the bot sends in Telegram), newest first
+      parameters: [{ name: before, in: query, schema: { type: string, format: date-time } }, { name: limit, in: query, schema: { type: integer, maximum: 100 } }]
+      responses: { '200': { description: OK, content: { application/json: { schema: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/InboxItem' } }, unread: { type: integer }, has_more: { type: boolean }, next_before: { type: [string, "null"] } } } } } } }
+  /me/inbox/read:
+    post:
+      summary: Mark items read
+      requestBody: { content: { application/json: { schema: { type: object, properties: { ids: { type: array, items: { type: string } }, all: { type: boolean } } } } } }
+      responses: { '200': { description: OK } }
+  /me/devices:
+    post:
+      summary: Register a device for push
+      requestBody: { content: { application/json: { schema: { type: object, properties: { platform: { type: string, enum: [ios, android, web] }, push_token: { type: string }, app_version: { type: string }, locale: { type: string } }, required: [platform] } } } }
+      responses: { '200': { description: OK } }
+  /me/devices/{id}:
+    delete:
+      summary: Stop push to a device
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { '200': { description: OK } }
+  /me:
+    delete:
+      summary: Delete the account and everything of it
+      requestBody: { content: { application/json: { schema: { type: object, properties: { confirm: { type: string, const: DELETE } }, required: [confirm] } } } }
+      responses: { '200': { description: Deleted }, '400': { description: confirm_required } }
+  /moods:
+    get: { summary: The moods one can pick, security: [], responses: { '200': { description: OK } } }
+  /me/mood:
+    post:
+      summary: Log a mood (send Idempotency-Key so a retry is saved once)
+      parameters: [{ name: Idempotency-Key, in: header, schema: { type: string } }]
+      requestBody: { content: { application/json: { schema: { type: object, properties: { code: { type: string, example: happy }, note: { type: string } }, required: [code] } } } }
+      responses: { '200': { description: Saved } }
+  /me/moods:
+    get: { summary: My mood history, responses: { '200': { description: OK } } }
+  /me/export:
+    post: { summary: 'CSV of my moods: to Telegram, or for app-only accounts a signed url (also in the inbox)', responses: { '200': { description: OK } } }
+  /me/settings:
+    get: { summary: My settings, responses: { '200': { description: OK } } }
+  /friends:
+    get: { summary: People I follow with their latest mood (each has user_id and id = Telegram id or null), responses: { '200': { description: OK } } }
+  /friends/{user}/moods:
+    get:
+      summary: A friend's mood history
+      parameters: [{ name: user, in: path, required: true, schema: { type: string } }]
+      responses: { '200': { description: OK }, '403': { description: not_following } }
+  /friends/{user}:
+    delete:
+      summary: Stop following
+      parameters: [{ name: user, in: path, required: true, schema: { type: string } }]
+      responses: { '200': { description: OK } }
+  /me/followers:
+    get: { summary: Who follows me, responses: { '200': { description: OK } } }
+  /me/personality:
+    get: { summary: My personality profile, responses: { '200': { description: OK } } }
+  /me/yearly:
+    get: { summary: Year in Moods status, responses: { '200': { description: OK } } }
+    post: { summary: 'Ask for my Year in Moods video (in Telegram, or for app-only accounts in the inbox as a video file)', responses: { '200': { description: Queued }, '403': { description: not_open } } }

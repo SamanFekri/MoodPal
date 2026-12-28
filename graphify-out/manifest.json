@@ -10,8 +10,8 @@
     "semantic_hash": ""
   },
   "src/bot.js": {
-    "mtime": 1795283064.5464556,
-    "ast_hash": "ad3978f04c5c8f013c8165aa8304445b",
+    "mtime": 1798452669.4152687,
+    "ast_hash": "93d97ef20a179fe5c3f10ee7a3e44d5a",
     "semantic_hash": ""
   },
   "src/chat/service.js": {
@@ -40,8 +40,8 @@
     "semantic_hash": ""
   },
   "src/commands/report.js": {
-    "mtime": 1795283287.0510466,
-    "ast_hash": "32bfaf5ccca96ea8717b7f2fcfeccff3",
+    "mtime": 1798452990.068389,
+    "ast_hash": "523584a51e77a6335f7672b9956f7950",
     "semantic_hash": ""
   },
   "src/commands/set_visibility.js": {
@@ -55,8 +55,8 @@
     "semantic_hash": ""
   },
   "src/commands/start.js": {
-    "mtime": 1795253525.0117712,
-    "ast_hash": "391c58a162e4a9cd97708f5055141391",
+    "mtime": 1798452452.1277957,
+    "ast_hash": "295bf9ef6e1be22dff762dbd7a0da33f",
     "semantic_hash": ""
   },
   "src/commands/talk.js": {
@@ -105,8 +105,8 @@
     "semantic_hash": ""
   },
   "src/controllers/admin.js": {
-    "mtime": 1795535527.5354679,
-    "ast_hash": "95709231cc4c506235c01326a5a8925b",
+    "mtime": 1798452165.4024043,
+    "ast_hash": "d89292587e18b40d77ddca8ee2122082",
     "semantic_hash": ""
   },
   "src/controllers/auth.js": {
@@ -130,8 +130,8 @@
     "semantic_hash": ""
   },
   "src/controllers/personality.js": {
-    "mtime": 1795250269.6772232,
-    "ast_hash": "e428c7f64fb2d151170d8a3c912c02c0",
+    "mtime": 1798452143.0131555,
+    "ast_hash": "da7b39383c88d7ac6f93780ad78f5b42",
     "semantic_hash": ""
   },
   "src/controllers/settings.js": {
@@ -140,8 +140,8 @@
     "semantic_hash": ""
   },
   "src/controllers/user.js": {
-    "mtime": 1793613659.2707787,
-    "ast_hash": "204614a6de4688b88cfeac067b0a3242",
+    "mtime": 1798452167.846356,
+    "ast_hash": "c55e30cdd5156098b5e2910aaaead953",
     "semantic_hash": ""
   },
   "src/db.js": {
@@ -170,8 +170,8 @@
     "semantic_hash": ""
   },
   "src/middlewares/webapp.middleware.js": {
-    "mtime": 1790180551.465255,
-    "ast_hash": "552561df189a27a9a63ee1de77d64718",
+    "mtime": 1798452021.600897,
+    "ast_hash": "fbacdb181184ff74aca9694152600584",
     "semantic_hash": ""
   },
   "src/models/chat_session.js": {
@@ -220,8 +220,8 @@
     "semantic_hash": "622a4baa351029b9b8078960ac4395f1"
   },
   "src/models/user.js": {
-    "mtime": 1795283323.7200665,
-    "ast_hash": "65e087bb881dfd585c02547892d1003d",
+    "mtime": 1798451772.6703248,
+    "ast_hash": "2f296b711b01f5282158d93977da86a9",
     "semantic_hash": ""
   },
   "src/personality/catalog.seed.js": {
@@ -260,8 +260,8 @@
     "semantic_hash": "b14b4dbc61c6bfaacc7ac2af72e439a7"
   },
   "src/server.js": {
-    "mtime": 1796152501.4621775,
-    "ast_hash": "53e750dc85e61658023fb851b3a1c71a",
+    "mtime": 1798452423.4455369,
+    "ast_hash": "c9329fafab1aa3f0aca5171a9c494850",
     "semantic_hash": ""
   },
   "src/utils/cache.js": {
@@ -290,8 +290,8 @@
     "semantic_hash": "82961a2ecb1f39cbcffb3ead0f5ca226"
   },
   "src/utils/telegram.js": {
-    "mtime": 1790928830.8717926,
-    "ast_hash": "4dff1eb6f4f41e53045080db44629d95",
+    "mtime": 1798451876.4739993,
+    "ast_hash": "59628bc2ee3102260ff88b95901662ad",
     "semantic_hash": ""
   },
   "test/chat/menu.test.js": {
@@ -340,13 +340,13 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797513830.498047,
-    "ast_hash": "97c596451110f5bab80146cb5f42f0ba",
+    "mtime": 1798453163.36764,
+    "ast_hash": "a65d02e843805230a0348de9af88c573",
     "semantic_hash": ""
   },
   "docker-compose.yml": {
-    "mtime": 1797513856.346909,
-    "ast_hash": "63d352c57955600a3af2b57c796f5045",
+    "mtime": 1798452693.759983,
+    "ast_hash": "0671398cb80435652a96368f89d08e4b",
     "semantic_hash": ""
   },
   "src/public/ui/index.html": {
@@ -525,8 +525,8 @@
     "semantic_hash": ""
   },
   "src/reminders/service.js": {
-    "mtime": 1795283064.5467062,
-    "ast_hash": "52e3547fa903a96fd85b50fdee62aded",
+    "mtime": 1798452477.196319,
+    "ast_hash": "cd4ad8b61d170d106af3bc9438be784a",
     "semantic_hash": ""
   },
   "src/reminders/time.js": {
@@ -630,8 +630,8 @@
     "semantic_hash": ""
   },
   "src/export/moods.js": {
-    "mtime": 1795249483.0473514,
-    "ast_hash": "eda8cc910b975641616ef0c73c101803",
+    "mtime": 1798452477.1966684,
+    "ast_hash": "b1daf9b0662b4e8f7320314ce00a3bc9",
     "semantic_hash": ""
   },
   "test/export/export.test.js": {
@@ -710,8 +710,8 @@
     "semantic_hash": ""
   },
   "src/controllers/widget.js": {
-    "mtime": 1791788766.4730067,
-    "ast_hash": "ab8b960bbc041970e37ba9ae0a9a42fc",
+    "mtime": 1798452147.9674888,
+    "ast_hash": "0fc75ba8361e1372a7df46c7729ceed0",
     "semantic_hash": ""
   },
   "src/widget/render.js": {
@@ -750,8 +750,8 @@
     "semantic_hash": ""
   },
   "src/support/service.js": {
-    "mtime": 1795254742.675176,
-    "ast_hash": "835cefc6e8f90ef498afdbbe016cd4f8",
+    "mtime": 1798452165.4026961,
+    "ast_hash": "d2d1c3e5dc0e5b33430d6ceba29d8392",
     "semantic_hash": ""
   },
   "test/support/support.test.js": {
@@ -765,8 +765,8 @@
     "semantic_hash": ""
   },
   "src/nicknames/service.js": {
-    "mtime": 1793613645.2094429,
-    "ast_hash": "86fd87d55f912768083966eece875a65",
+    "mtime": 1798452143.0140204,
+    "ast_hash": "c1dde9d70c2423d08f4203578aeac385",
     "semantic_hash": ""
   },
   "test/webapp/nicknames.test.js": {
@@ -775,13 +775,13 @@
     "semantic_hash": ""
   },
   "src/controllers/yearly.js": {
-    "mtime": 1796152501.4619095,
-    "ast_hash": "b0743ab74eb2e0351e1f4321303b0349",
+    "mtime": 1798453030.4652324,
+    "ast_hash": "6e1ba31419abfbf0bda04ad6769a21a3",
     "semantic_hash": ""
   },
   "src/models/yearly_video.js": {
-    "mtime": 1793614483.0382588,
-    "ast_hash": "e661e2d79165d03600b163afb3759e83",
+    "mtime": 1798452990.0686853,
+    "ast_hash": "a5756491d567fa36b9d3aa68105654c9",
     "semantic_hash": ""
   },
   "src/yearly/render.js": {
@@ -790,8 +790,8 @@
     "semantic_hash": ""
   },
   "src/yearly/service.js": {
-    "mtime": 1796152501.4616525,
-    "ast_hash": "2885f0d1057566566abaf8414b7ccd42",
+    "mtime": 1798453026.9455495,
+    "ast_hash": "0eda7a881909149b53bf7248580b3028",
     "semantic_hash": ""
   },
   "src/yearly/stats.js": {
@@ -920,13 +920,158 @@
     "semantic_hash": ""
   },
   ".github/workflows/docker-images.yml": {
-    "mtime": 1797451440.614216,
-    "ast_hash": "b8df5c8f765251f18235af762ccabddd",
+    "mtime": 1798452327.3863006,
+    "ast_hash": "198c92c4c0a191c806b52ede1d692cf6",
     "semantic_hash": ""
   },
   "docker-compose.build.yml": {
     "mtime": 1797451451.618497,
     "ast_hash": "a0131170453898a8a9cde8328b02e7b5",
+    "semantic_hash": ""
+  },
+  "src/auth/sessions.js": {
+    "mtime": 1798452010.135603,
+    "ast_hash": "78dd9327f1bfb72294aa23ffaea9df36",
+    "semantic_hash": ""
+  },
+  "src/auth/tokens.js": {
+    "mtime": 1798452010.1326618,
+    "ast_hash": "b108ae037dacba870eea79143255d97f",
+    "semantic_hash": ""
+  },
+  "src/email/index.js": {
+    "mtime": 1798452214.5518215,
+    "ast_hash": "b40567c63d32048629c674d40e98ce57",
+    "semantic_hash": ""
+  },
+  "src/identity/index.js": {
+    "mtime": 1798452143.012118,
+    "ast_hash": "bf6a3ee9e424b95ed63416c399abf680",
+    "semantic_hash": ""
+  },
+  "src/identity/merge.js": {
+    "mtime": 1798451918.8567247,
+    "ast_hash": "b782a4beaf7d930fd8c9f76575e0c0ba",
+    "semantic_hash": ""
+  },
+  "src/migrations/001-user-id-index.js": {
+    "mtime": 1798451794.3824916,
+    "ast_hash": "26c25c825826fb516ada4a4b0e4c08da",
+    "semantic_hash": ""
+  },
+  "src/migrations/002-telegram-identities.js": {
+    "mtime": 1798451794.4123967,
+    "ast_hash": "f7c5637a044713531716923dbe6b6de7",
+    "semantic_hash": ""
+  },
+  "src/migrations/003-check-identities.js": {
+    "mtime": 1798452628.5408452,
+    "ast_hash": "d405a098034b166f12c9b39db3f15c73",
+    "semantic_hash": ""
+  },
+  "src/migrations/index.js": {
+    "mtime": 1798451794.3796992,
+    "ast_hash": "c47f002e0361572f1accda06a3848fae",
+    "semantic_hash": ""
+  },
+  "src/migrations/run.js": {
+    "mtime": 1798451794.3900068,
+    "ast_hash": "a56cd16ae6dc1d507f38aa9f0402f508",
+    "semantic_hash": ""
+  },
+  "src/models/account_merge.js": {
+    "mtime": 1798451876.484056,
+    "ast_hash": "ad10c9f8ec39454896b7de60aa15c684",
+    "semantic_hash": ""
+  },
+  "src/models/auth_session.js": {
+    "mtime": 1798451876.4787836,
+    "ast_hash": "a3b751f1a81703d9a1a6241ad8126144",
+    "semantic_hash": ""
+  },
+  "src/models/auth_token.js": {
+    "mtime": 1798451876.4813583,
+    "ast_hash": "04bf6e50a973e4454fec688c279ee640",
+    "semantic_hash": ""
+  },
+  "src/models/device.js": {
+    "mtime": 1798451876.4885867,
+    "ast_hash": "6203dbaa4a314d1b637bf796880c12db",
+    "semantic_hash": ""
+  },
+  "src/models/idempotency_key.js": {
+    "mtime": 1798452411.6463108,
+    "ast_hash": "bcc17cd7b51122c437a8c1afaeffc984",
+    "semantic_hash": ""
+  },
+  "src/models/inbox_item.js": {
+    "mtime": 1798451876.4864693,
+    "ast_hash": "d0b3c71c84d2de129afc146588d9e2f0",
+    "semantic_hash": ""
+  },
+  "src/notify/index.js": {
+    "mtime": 1798452239.670262,
+    "ast_hash": "0240cc6a3dc911f3d92e011c20249cf7",
+    "semantic_hash": ""
+  },
+  "src/storage/index.js": {
+    "mtime": 1798452990.0688121,
+    "ast_hash": "a9363610e92b1161042e74f49e945291",
+    "semantic_hash": ""
+  },
+  "src/utils/tx.js": {
+    "mtime": 1798451772.6781304,
+    "ast_hash": "35892f6297b47cbb2deac392a87a8231",
+    "semantic_hash": ""
+  },
+  "src/commands/account.js": {
+    "mtime": 1798452452.1070616,
+    "ast_hash": "6d61406fffa7f7ab8c12c8b557aef765",
+    "semantic_hash": ""
+  },
+  "src/controllers/account.js": {
+    "mtime": 1798452350.8445978,
+    "ast_hash": "1539be8c93c41f83e869a487772d1e9b",
+    "semantic_hash": ""
+  },
+  "src/controllers/app.js": {
+    "mtime": 1798452389.104262,
+    "ast_hash": "7ad6e34051e122f14aeda9776eec0cf2",
+    "semantic_hash": ""
+  },
+  "src/identity/linking.js": {
+    "mtime": 1798452628.5410404,
+    "ast_hash": "083018bc0b0152061c94fcfe3747c43d",
+    "semantic_hash": ""
+  },
+  "src/identity/texts.js": {
+    "mtime": 1798452306.0146785,
+    "ast_hash": "96c8cf8b2cc502a901d1edf902252bd1",
+    "semantic_hash": ""
+  },
+  "src/middlewares/api.middleware.js": {
+    "mtime": 1798452389.1070948,
+    "ast_hash": "0d083584bdc1c4953adf0d9d8e760dd9",
+    "semantic_hash": ""
+  },
+  "src/role.js": {
+    "mtime": 1798452669.3918586,
+    "ast_hash": "39394293e9c885379368d873f26a2bf3",
+    "semantic_hash": ""
+  },
+  "test/identity/identity.test.js": {
+    "mtime": 1798453163.3670163,
+    "ast_hash": "ee46bf06c498142d9e48b488313ffebf",
+    "semantic_hash": ""
+  },
+  "docker-compose.split.yml": {
+    "mtime": 1798452693.7656786,
+    "ast_hash": "77c2e4e7c266cc68f008b11d5ccf54fe",
+    "semantic_hash": ""
+  },
+  "docs/openapi.yaml": {
+    "mtime": 1798453169.3347883,
+    "ast_hash": "c32db4bc58ac7b34f0e2ed887f6a820d",
     "semantic_hash": ""
   }
 }

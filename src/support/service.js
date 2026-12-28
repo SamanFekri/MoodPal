@@ -14,6 +14,7 @@
 // The support_alerts rows are the queue: a worker sends the ones whose delay is over, so alerts go out
 // whether or not the mini app is open. Notes are never included.
 const User = require('../models/user');
+const { findUserByRef } = require('../identity');
 const Mood = require('../models/mood');
 const Share = require('../models/share');
 const SupportContact = require('../models/support_contact');
@@ -302,7 +303,7 @@ async function sharePrompt(userId, moodDoc) {
   const targets = await shareTargets(user);
   if (!targets.length) return null;
   const nicks = await nicknames.mapFor(userId, targets.map(t => t.user._id));
-  return { mood_id: moodDoc._id, friends: targets.map(t => ({ id: t.user.id, fullname: nicks.get(String(t.user._id)) || fullname(t.user), support: t.support })) };
+  return { mood_id: moodDoc._id, friends: targets.map(t => ({ id: t.user.id ?? null, user_id: String(t.user._id), fullname: nicks.get(String(t.user._id)) || fullname(t.user), support: t.support })) };
 }
 
 // The "tell some friends?" checklist: tapping a name only ticks it (⬜ ↔ ✅); Notify sends to the ticked
@@ -311,7 +312,7 @@ async function promptInBot(user, moodDoc) {
   const targets = (await shareTargets(user)).slice(0, PROMPT_FRIENDS);
   if (!targets.length) return false;
   const nicks = await nicknames.mapFor(user._id, targets.map(t => t.user._id));
-  const friends = targets.map(t => ({ id: t.user.id, name: `${t.support ? '💛 ' : ''}${nicks.get(String(t.user._id)) || firstName(t.user)}`, on: false }));
+  const friends = targets.map(t => ({ id: t.user.id ?? null, user_id: String(t.user._id), name: `${t.support ? '💛 ' : ''}${nicks.get(String(t.user._id)) || firstName(t.user)}`, on: false }));
   const msgs = i18n.forUser(user);
   await getTelegram().sendMessage(user.id, msgs.supportPromptMsg(), { reply_markup: checklistKeyboard(moodDoc._id, friends, msgs) });
   return true;
@@ -349,7 +350,7 @@ async function shareMood(userId, moodId, friendTelegramId, now = new Date()) {
   const mood = /^[a-f0-9]{24}$/i.test(String(moodId)) ? await Mood.findOne({ _id: moodId, user: userId }).lean() : null;
   if (!user || !mood) throw new SupportError('mood_not_found');
   if (now - mood.timestamp > SHARE_WINDOW_MS) throw new SupportError('too_old');
-  const friend = await User.findOne({ id: Number(friendTelegramId) }).lean();
+  const friend = await findUserByRef(friendTelegramId, { lean: true });
   if (!friend || String(friend._id) === String(user._id)) throw new SupportError('friend_not_found');
   const linked = (await connections(user._id)).some(p => String(p._id) === String(friend._id))
     || await SupportContact.exists({ user: user._id, contact: friend._id, status: 'accepted' });
@@ -409,7 +410,7 @@ async function shareMoodMany(userId, moodId, telegramIds, now = new Date()) {
 
 async function invite(userId, friendTelegramId, now = new Date()) {
   const user = await User.findById(userId).lean();
-  const friend = await User.findOne({ id: Number(friendTelegramId) }).lean();
+  const friend = await findUserByRef(friendTelegramId, { lean: true });
   if (!user || !friend || friend.is_blocked || friend.is_bot) throw new SupportError('friend_not_found');
   if (String(friend._id) === String(user._id)) throw new SupportError('not_yourself');
   if (!(await connections(user._id)).some(p => String(p._id) === String(friend._id))) throw new SupportError('not_connected');
@@ -458,7 +459,7 @@ async function respond(contactUserId, contactId, accept, now = new Date()) {
 
 // the user removes a support friend (quietly), or the friend stops supporting (the user is told)
 async function removeContact(userId, friendTelegramId) {
-  const friend = await User.findOne({ id: Number(friendTelegramId) }).lean();
+  const friend = await findUserByRef(friendTelegramId, { lean: true });
   if (!friend) throw new SupportError('not_found');
   const row = await SupportContact.findOneAndDelete({ user: userId, contact: friend._id });
   if (!row) throw new SupportError('not_found');
@@ -466,7 +467,7 @@ async function removeContact(userId, friendTelegramId) {
 }
 
 async function stopSupporting(helperId, ownerTelegramId) {
-  const owner = await User.findOne({ id: Number(ownerTelegramId) }).lean();
+  const owner = await findUserByRef(ownerTelegramId, { lean: true });
   if (!owner) throw new SupportError('not_found');
   const row = await SupportContact.findOneAndDelete({ user: owner._id, contact: helperId });
   if (!row) throw new SupportError('not_found');
@@ -482,7 +483,7 @@ async function stopSupporting(helperId, ownerTelegramId) {
 
 // "Send a hug" works for someone who sees that person's mood, or who got a support message from them lately
 async function sendHug(fromUser, toTelegramId, now = new Date()) {
-  const to = await User.findOne({ id: Number(toTelegramId) }).lean();
+  const to = await findUserByRef(toTelegramId, { lean: true });
   if (!to || String(to._id) === String(fromUser._id)) return false;
   const allowed = await Share.exists({ follower: fromUser._id, followed: to._id, disabled: false })
     || await SupportAlert.exists({ user: to._id, contact: fromUser._id, status: 'sent', sent_at: { $gte: new Date(now - HUG_WINDOW_MS) } });
@@ -510,8 +511,8 @@ async function view(userId) {
     options: OPTIONS,
     max_contacts: MAX_CONTACTS,
     emotions: MOODS.map(m => ({ code: m.code, name: m.name, emoji: m.emoji, on: s.emotions.includes(m.code), hard_default: HARD_DEFAULT.includes(m.code) })),
-    contacts: contacts.filter(c => c.contact).map(c => ({ id: c.contact.id, fullname: fullname(c.contact), status: c.status, receives: canReceive(c.contact) })),
-    candidates: people.filter(p => !taken.has(String(p._id))).map(p => ({ id: p.id, fullname: fullname(p), receives: canReceive(p) })).sort((a, b) => a.fullname.localeCompare(b.fullname)),
+    contacts: contacts.filter(c => c.contact).map(c => ({ id: c.contact.id ?? null, user_id: String(c.contact._id), fullname: fullname(c.contact), status: c.status, receives: canReceive(c.contact) })),
+    candidates: people.filter(p => !taken.has(String(p._id))).map(p => ({ id: p.id ?? null, user_id: String(p._id), fullname: fullname(p), receives: canReceive(p) })).sort((a, b) => a.fullname.localeCompare(b.fullname)),
     supporting: supporting.filter(c => c.user).map(c => ({ id: c.user.id, fullname: fullname(c.user), status: c.status, invitation_id: c._id })),
     recent: recent.filter(a => a.contact).map(a => ({ to: fullname(a.contact), reason: a.reason, mood: a.mood_snapshot, at: a.sent_at })),
   };
@@ -532,7 +533,7 @@ async function adminView(userId) {
     settings: s,
     hard_moods: MOODS.filter(m => s.emotions.includes(m.code)).map(m => ({ code: m.code, name: m.name, emoji: m.emoji })),
     default_hard: s.emotions.length === HARD_DEFAULT.length && HARD_DEFAULT.every(c => s.emotions.includes(c)),
-    contacts: contacts.filter(c => c.contact).map(c => ({ id: c.contact.id, fullname: fullname(c.contact), username: c.contact.username || null, status: c.status, invited_at: c.invited_at, answered_at: c.answered_at, receives: c.contact.support?.receive !== false })),
+    contacts: contacts.filter(c => c.contact).map(c => ({ id: c.contact.id ?? null, user_id: String(c.contact._id), fullname: fullname(c.contact), username: c.contact.username || null, status: c.status, invited_at: c.invited_at, answered_at: c.answered_at, receives: c.contact.support?.receive !== false })),
     supporting: supporting.filter(c => c.user).map(c => ({ id: c.user.id, fullname: fullname(c.user), username: c.user.username || null, status: c.status })),
     alerts: alerts.map(a => ({ to: a.contact ? fullname(a.contact) : 'Someone', to_id: a.contact?.id || null, kind: a.kind, reason: a.reason, detail: a.detail || {}, mood: a.mood_snapshot, status: a.status, cancel_reason: a.cancel_reason, error: a.error, at: a.sent_at || a.createdAt })),
   };

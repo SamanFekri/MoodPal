@@ -90,10 +90,21 @@ async function sendWeeklyReviewTo(telegram, user) {
   // written in the language they picked for it (Settings → Reminders → Weekly review), else the app's
   const reviewLang = user.weekly_review?.language;
   const t = i18n.isSupported(reviewLang) ? i18n.forLang(reviewLang) : i18n.forUser(user);
+  // an app account without Telegram gets the same review in its app inbox (with push), see src/notify
+  const app = typeof user.id !== 'number';
+  const toApp = (fields) => require('../notify').notify(user, { telegram: false, ...fields });
+  const plain = (html) => String(html || '').replace(/<[^>]+>/g, '');
   const data = await getReport(user._id, 7);
   const p = await generateReport(data, user._id, { labels: t.moodGroups });
-  await sendReport(p, user, ctx, 7, t);
-  fs.unlinkSync(p);
+  try {
+    if (app) {
+      const storage = require('../storage');
+      const key = await storage.put(await fs.promises.readFile(p), { name: 'weekly-review.png', ext: '.png' });
+      await toApp({ kind: 'weekly', title: plain(t.showReportMsg(user, 7)).split('\n')[0].slice(0, 80), text: plain(t.showReportMsg(user, 7)), file: { key, name: 'weekly-review.png', type: 'image/png' } });
+    } else {
+      await sendReport(p, user, ctx, 7, t);
+    }
+  } finally { fs.unlink(p, () => {}); }
 
   // AI insight: on their own OpenAI key, or on the admin's shared key (counts toward its daily cap)
   const ai = require('../ai/access');
@@ -111,7 +122,8 @@ async function sendWeeklyReviewTo(telegram, user) {
         // adapt the reply to the user's personality profile (if they have one)
         const personalityContext = await personalityService.getPersonalityContext(user._id);
         const suggestionText = await llm.analyzeMoodWeek(moods, apiKey, { personalityContext, model: access.model, language: t.aiLanguage, fallback: t.insightFallback() });
-        await ctx.telegram.sendMessage(user.id, suggestionText, { parse_mode: 'HTML' });
+        if (app) await toApp({ kind: 'weekly_insight', text: plain(suggestionText) });
+        else await ctx.telegram.sendMessage(user.id, suggestionText, { parse_mode: 'HTML' });
 
         // let the week's notes refine the profile, gradually
         const notes = moods.map(m => m.note).filter(Boolean).join('\n');
@@ -123,7 +135,8 @@ async function sendWeeklyReviewTo(telegram, user) {
         console.error(`AI insight failed for user ${user.id}:`, error.message);
         // only their own key is theirs to fix; a failing shared key is logged for the admin
         if (llm.isAuthError(error) && access.own && !access.test) {
-          await ctx.telegram.sendMessage(user.id, t.openAIKeyStoppedWorkingMsg(), { parse_mode: 'HTML' });
+          if (app) await toApp({ kind: 'ai_key', text: plain(t.openAIKeyStoppedWorkingMsg()) });
+          else await ctx.telegram.sendMessage(user.id, t.openAIKeyStoppedWorkingMsg(), { parse_mode: 'HTML' });
         }
       }
     }

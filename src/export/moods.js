@@ -57,10 +57,16 @@ async function sendToChat(userId, { now = Date.now() } = {}) {
   const file = await buildCsv(userId);
   if (!file.count) throw new ExportError('no_moods');
   lastExport.set(key, now);
-  const user = await User.findById(userId).select('id language').lean();
-  await getTelegram().sendDocument(user.id, { source: file.buffer, filename: file.filename }, {
-    caption: i18n.forUser(user).exportCaption(file.count, file.timezone),
-  });
+  const user = await User.findById(userId).select('id language identities').lean();
+  const caption = i18n.forUser(user).exportCaption(file.count, file.timezone);
+  if (typeof user.id !== 'number') {
+    // an app account without Telegram: the file is kept (src/storage) and lands in their inbox with a link
+    const storage = require('../storage');
+    const key = await storage.put(file.buffer, { name: file.filename, ext: '.csv' });
+    await require('../notify').notify(user, { kind: 'export', text: String(caption).replace(/<[^>]+>/g, ''), telegram: false, file: { key, name: file.filename, type: 'text/csv' } });
+    return { count: file.count, filename: file.filename, timezone: file.timezone, url: storage.url(key) };
+  }
+  await getTelegram().sendDocument(user.id, { source: file.buffer, filename: file.filename }, { caption });
   return { count: file.count, filename: file.filename, timezone: file.timezone };
 }
 

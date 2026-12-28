@@ -42,3 +42,4 @@ brag-output*/
 # Optional: Build artifacts
 dist/
 build/
+data/

@@ -24,6 +24,7 @@ const getFollowings = async (req, res) => {
       mood: lastMood.mood,
       timestamp: lastMood.timestamp,
       personality_shared: Boolean(following.followed.is_personality_shared),
+      user_id: String(following.followed._id),
       _uid: following.followed._id,
       _mbtiShared: following.followed.is_mbti_shared !== false,
     };
@@ -68,9 +69,10 @@ const getFollowings = async (req, res) => {
 // GET /api/friends/:telegramId/moods?before=<ISO date>&limit= — a friend's mood history, newest
 // first. Only for people who follow them, only if they share it; notes only if they share those too.
 const User = require('../models/user');
+const { findUserByRef } = require('../identity');
 const FRIEND_MOODS_PAGE = 30;
 const getFriendMoods = async (req, res) => {
-  const friend = await User.findOne({ id: Number(req.params.telegramId) });
+  const friend = await findUserByRef(req.params.telegramId);
   if (!friend) return res.status(404).json({ error: 'not_found' });
   const share = await Share.findOne({ follower: req.user._id, followed: friend._id, disabled: false });
   if (!share) return res.status(403).json({ error: 'not_following' });
@@ -95,7 +97,7 @@ const getFriendMoods = async (req, res) => {
 
 // ---- unfollowing (quiet: the other person is not notified) ----
 
-const userByTelegramId = (telegramId) => User.findOne({ id: Number(telegramId) });
+const userByTelegramId = (telegramId) => findUserByRef(telegramId);
 
 // DELETE /api/friends/:telegramId — stop seeing their mood
 const unfollow = async (req, res) => {
@@ -113,7 +115,8 @@ const listFollowers = async (req, res) => {
   const nicks = await nicknames.mapFor(req.user._id);
   res.json({
     followers: shares.filter(s => s.follower).map(s => ({
-      id: s.follower.id,
+      id: s.follower.id ?? null,
+      user_id: String(s.follower._id),
       fullname: nicks.get(String(s.follower._id)) || [s.follower.first_name, s.follower.last_name].filter(Boolean).join(' '),
       real_name: [s.follower.first_name, s.follower.last_name].filter(Boolean).join(' '),
       username: s.follower.username || null,

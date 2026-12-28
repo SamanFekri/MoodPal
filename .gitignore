@@ -155,3 +155,6 @@ graphify-out/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/
 brag-output-*/
 
 media/
+
+# files the API stores for app users (src/storage)
+data/

@@ -2,6 +2,7 @@
 // link sit behind requireWebAppUser (req.user is the signed-in Telegram user).
 const crypto = require('crypto');
 const User = require('../models/user');
+const { findUserByRef } = require('../identity');
 const Share = require('../models/share');
 const personalityService = require('../personality/service');
 const { localizeTest, localizeQuestion, localizeProfileView } = require('../i18n/personality');
@@ -42,7 +43,7 @@ const setSharing = async (req, res) => {
 
 // GET /api/friends/:telegramId/personality — only for people I follow who share it
 const getFriends = async (req, res) => {
-  const friend = await User.findOne({ id: Number(req.params.telegramId) });
+  const friend = await findUserByRef(req.params.telegramId);
   if (!friend) return res.status(404).json({ error: 'not_found' });
   const share = await Share.findOne({ follower: req.user._id, followed: friend._id, disabled: false });
   if (!share) return res.status(403).json({ error: 'not_following' });

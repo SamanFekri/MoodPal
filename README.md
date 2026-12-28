@@ -221,6 +221,25 @@ New traits or tests can be added by inserting documents into those collections (
 
 **Languages.** In *Admin → Users* each row shows the language the bot speaks to that person (🇬🇧 EN, 🇮🇷 FA, 🇷🇺 RU), their profile says *Bot language*, and a row above the list counts how many people use each language.
 
+### 📱 Apps, email login and linked accounts
+MoodPal is ready for apps beyond Telegram (iOS, Android, web). An account is a MoodPal user with one or more **logins**: Telegram, email (Apple and Google later). The bot and the mini app work exactly as before; nothing here needs to be set up for them.
+
+- **Sign in:** with Telegram from an app (the app opens `t.me/<bot>?start=login_…`, the bot asks *Sign in on Pixel 9?*, Yes signs the app in), with a 6-digit email code, or, inside Telegram, by trading the mini app's `initData` for tokens. Apps get a short access token (`Authorization: Bearer …`) and a refresh token that rotates on every use; a refresh token used twice ends that session. Settings → sessions lists devices and signs any of them out.
+- **Telegram people add an email:** in the bot `/email you@example.com`, then `/email 123456`, or from the mini app (`POST /api/me/account/email/start` + `/verify`). Then they can sign in to any MoodPal app with it, into the same account.
+- **Email people connect Telegram:** the app asks for a link (`POST /api/v1/me/account/telegram/start`), the bot asks *Connect this Telegram?*, Yes makes them one account.
+- **Both already have accounts:** after proving both (the email code, the Telegram tap) they are merged. The Telegram account stays (its bot chat, reminders and friends are tied to it); moods, friends, nicknames, tests, chats, support contacts and sessions move over, duplicates are dropped (following the same friend twice, following yourself), the richer personality profile is kept. The old account is left as a tombstone pointing at the new one, so its old app sessions and links keep working. Each merge is recorded in `account_merges`. Two accounts that each have a Telegram are never merged.
+- **Removing a login** is allowed unless it's the last one. Removing Telegram frees that Telegram: next time they write to the bot it starts a fresh account. Every link, unlink and merge is announced on every channel the person has (Telegram, app inbox, push, email).
+- **App accounts without Telegram** get everything Telegram people get, in their app inbox (`GET /api/v1/me/inbox`, files behind signed links that expire) and by push (`PUSH_PROVIDER=expo`, devices register at `POST /api/v1/me/devices`): reminders, exports, the weekly review (chart and AI note) and their Year in Moods video (same queue, progress at `GET /api/v1/me/yearly`, the made video kept and reused like the Telegram one).
+- **Deleting an account** (`DELETE /api/v1/me` with `{ "confirm": "DELETE" }`) removes everything of it.
+
+The API for apps is the mini app's API at **`/api/v1`** (the same routes are still served at `/api`), described in [`docs/openapi.yaml`](docs/openapi.yaml) (also served at `/api-docs/openapi.yaml`). Anywhere a path takes a Telegram id, a MoodPal user id works too, and user objects carry `user_id`. Writes can carry an `Idempotency-Key` (a retried mood is saved once), apps send `X-App-Version` (older than `MIN_APP_VERSION` gets `426`), app tokens and anonymous calls are rate limited, and `ALLOWED_ORIGINS` limits which websites may call the API from a browser. `/u/<id>` is a shareable profile link, and `/.well-known/apple-app-site-association` / `assetlinks.json` turn on when `APPLE_APP_ID` / `ANDROID_APP_ID` + `ANDROID_SHA256` are set.
+
+**Identity migrations** run by themselves at start-up (each once, recorded in the `migrations` collection, safe to run again): every existing user gets their Telegram login, and the old unique index on the Telegram id is replaced by one that allows email-only users. By hand:
+```bash
+node src/migrations/run.js --dry-run     # what would change
+node src/migrations/run.js               # run what hasn't run
+```
+
 ## 🛠 Technical Stack
 - **Bot Framework**: Built with Telegraf.js for reliable Telegram integration
 - **Database**: MongoDB for robust data persistence
@@ -279,7 +298,7 @@ npm start
 ```
 
 ### Docker Deployment
-Images are built on GitHub Actions (`.github/workflows/docker-images.yml`) on every push to `main`, and pushed to `ghcr.io/samanfekri/moodpal-bot` with the tags `latest` and `sha-<short commit>`. The server only pulls and runs them.
+Images are built on GitHub Actions (`.github/workflows/docker-images.yml`) on every push to `main` (merging a pull request counts; pull requests into `main` only build, as a check), and pushed to `ghcr.io/samanfekri/moodpal-bot` with the tags `latest` and `sha-<short commit>`. The server only pulls and runs them.
 
 One time on the server, log in to the registry with a GitHub token that has `read:packages` (needed while the package is private):
 ```bash
@@ -305,6 +324,18 @@ To build on this machine instead of pulling:
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
 ```
+
+**Transactions (recommended).** Merging two accounts runs in a MongoDB transaction when the database is a replica set; on a standalone server it still works, step by step. To turn the shared MongoDB into a one-node replica set, start it with `--replSet rs0` (in its compose file: `command: ["--replSet", "rs0", "--keyFile", "/data/keyfile"]`; with auth on, a key file is required, `openssl rand -base64 756 > keyfile && chmod 400 keyfile`), then once:
+```bash
+docker exec -it shared-mongodb mongosh -u <user> -p <password> --eval 'rs.initiate({ _id: "rs0", members: [{ _id: 0, host: "shared-mongodb:27017" }] })'
+```
+and add `&replicaSet=rs0` to `MONGODB_URI`. Back up first (Admin → Backup).
+
+**Running in parts.** One container does everything by default (`ROLE=all`). When that's not enough, `ROLE` splits it: `api` (the HTTP server, can run several copies behind a proxy), `bot` (Telegram polling, exactly one) and `worker` (reminders, weekly reviews, broadcasts, support alerts, Year in Moods, backups, the channel post; exactly one, the Year in Moods queue lives in its memory):
+```bash
+docker compose -f docker-compose.yml -f docker-compose.split.yml up -d
+```
+Year in Moods asked for from the mini app is made by the process that got the request, so with several `api` copies keep one, or expect each to render its own.
 
 ### Tests
 ```bash

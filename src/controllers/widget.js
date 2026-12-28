@@ -67,7 +67,7 @@ const lastMoodView = async (userId) => {
 // one cell per person: the owner ("You"), or a friend only while they share their mood with the owner
 const personCell = async (owner, who) => {
   if (who === 'me') return { name: 'You', ...await lastMoodView(owner._id), empty: 'Log a mood in the bot' };
-  const friend = await User.findOne({ id: Number(who) });
+  const friend = await require('../identity').findUserByRef(who);
   const share = friend && await Share.findOne({ follower: owner._id, followed: friend._id, disabled: false }).lean();
   if (!share) return { name: friend?.first_name || 'Someone', empty: 'Not shared' };
   return { name: friend.first_name || fullname(friend), ...await lastMoodView(friend._id), empty: 'No mood yet' };

@@ -67,26 +67,37 @@ const i18n = require('./i18n');
 const handleTextMessage = require('./actions/on_text');
 
 
-// Connect to MongoDB, then make sure the personality catalog is seeded
+// What this process runs (ROLE=api | bot | worker, comma-separated; default all, see src/role.js)
+const role = require('./role');
+const RUN = { api: role.has('api'), bot: role.has('bot'), worker: role.has('worker') };
+console.log(`MoodPal roles: ${[...role.roles()].join(', ')}`);
+
+// Connect to MongoDB, run the identity migrations, then start the scheduled jobs (worker role)
 connectDB()
+  // identity migrations first (src/migrations): idempotent, recorded, and never fatal for the bot
+  .then(() => require('./migrations').run().catch(err => console.error('Migrations failed (bot keeps running):', err)))
   .then(() => ensurePersonalityCatalog())
   .then(() => require('./models/user').backfillLastActive())
-  .then(() => backupScheduler.reschedule())
-  .then(() => reminderService.start())
-  .then(() => require('./weekly/service').start())
-  .then(() => broadcastService.start())
-  .then(() => supportService.start())
-  .then(() => require('./yearly/service').start())
+  .then(async () => {
+    if (!RUN.worker) return;
+    await backupScheduler.reschedule();
+    await reminderService.start();
+    await require('./weekly/service').start();
+    await broadcastService.start();
+    await supportService.start();
+    await require('./yearly/service').start();
+  })
   .catch(err => console.error('Startup migration failed:', err));
 
 // Start the server
-listenServer();
+if (RUN.api) listenServer();
 
 // Create bot instance
 const bot = new Telegraf(process.env.BOT_TOKEN);
 // retry short network failures on every Bot API call, and report them to the health check
 harden(bot.telegram);
-health.enable(() => bot.telegram.getMe());
+// the health check watches polling only where this process polls
+if (RUN.bot) health.enable(() => bot.telegram.getMe());
 
 // Middlewares
 // every update proves Telegram is reaching us
@@ -119,6 +130,8 @@ bot.command('export', exportCommand);
 bot.command('friends', friendsCommand);
 bot.command('timezone', timezoneCommand);
 bot.command('language', languageCommands.languageCommand);
+// add an email to sign in to MoodPal apps (src/commands/account.js)
+bot.command('email', require('./commands/account').emailCommand);
 
 // hidden: not listed in the command menu, works for any year e.g. /mood_2026
 bot.command(['mood_2025', 'mood_2026', 'mood_2027'], yearInMoods);
@@ -143,6 +156,8 @@ bot.hears(menu('LANGUAGE'), languageCommands.languageCommand)
 
 
 // Callbacks from inline buttons
+bot.action(require('./commands/account').CALLBACK_RE, require('./commands/account').callback);
+bot.action('acc_noop', (ctx) => ctx.answerCbQuery().then(() => ctx.deleteMessage()).catch(() => {}));
 bot.action(/mood_/, saveMood);
 bot.action(languageCommands.CALLBACK_RE, languageCommands.languageCallback);
 bot.action(/report_/, getReportCallback);
@@ -170,14 +185,14 @@ bot.catch((err, ctx) => {
 
 
 // ---- start the bot, and keep it started (retries until Telegram is reachable, see supervisor.js) ----
-const supervisor = require('./supervisor').superviseBot(bot, {
+const supervisor = RUN.bot ? require('./supervisor').superviseBot(bot, {
   onStarted: () => languageCommands.registerCommands(bot.telegram).catch(err => console.error('setMyCommands failed:', health.describe(err))),
-});
+}) : null;
 
 // stop cleanly on docker stop / Ctrl+C
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.once(signal, () => {
-    supervisor.stop(signal);
+    supervisor?.stop(signal);
     setTimeout(() => process.exit(0), 1500).unref();
   });
 }
@@ -189,7 +204,7 @@ if (!fs.existsSync('temp')) {
 
 
 // run the cron job every day 9:00 AM and 10:00 PM
-cron.schedule(process.env.CRON_JOB_TIME, () => {
+if (RUN.worker && process.env.CRON_JOB_TIME) cron.schedule(process.env.CRON_JOB_TIME, () => {
   console.log('======================');
   console.log(`Running cron job at ${new Date().toLocaleString()}`);
   console.log('======================');
